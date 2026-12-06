@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Ерөнхий ==== -->
-    <string name="app_name">KGEU Авто сэрүүлэг</string>
+    <string name="app_name">Авто сэрүүлэг</string>
     <string name="action_cancel">Цуцлах</string>
     <string name="action_ok">ОК</string>
     <string name="action_save">Хадгалах</string>
@@ -49,8 +49,9 @@
     <!-- ==== Тохиргооны шидтэн ==== -->
     <string name="setup_step_of">Алхам %1$d / %2$d</string>
     <string name="setup_welcome_subtitle">Их сургуулийн хуваариар анхны хичээлийн өмнө утасны цагт сэрүүлэг тавьдаг. Нэг минутад тохируулна.</string>
-    <string name="setup_university">Казанийн улсын эрчим хүчний их сургууль (KGEU)</string>
-    <string name="setup_official_api">албан ёсны kabinet.kgeu.ru API</string>
+    <string name="setup_university">Боловсролын байгууллага</string>
+    <string name="setup_choose_institution">Хаана суралцдаг вэ?</string>
+    <string name="setup_official_api">албан ёсны нээлттэй API</string>
     <string name="setup_who_are_you">Та хэн бэ?</string>
     <string name="role_student">Оюутан</string>
     <string name="role_student_subtitle">Миний бүлгийн хуваариар сэрүүлэг</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Доорх сэлгүүрээр асаана уу</string>
     <string name="refreshing">Хуваарийг шинэчилж байна…</string>
     <string name="not_loaded_title">Хуваарь ачаагүй байна</string>
-    <string name="not_loaded_hint">Хичээлүүдийг kabinet.kgeu.ru-оос тат — энд босох цаг гарч ирнэ</string>
+    <string name="not_loaded_hint">Хичээлүүдийг сүлжээнээс тат — энд босох цаг гарч ирнэ</string>
     <string name="tomorrow_free_title">Маргааш хичээл байхгүй</string>
     <string name="tomorrow_free_sub">сэрүүлэг тавигдахгүй</string>
     <string name="tomorrow_label">Маргааш · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Хуваарь шинэчлэгдлээ</string>
     <string name="refresh_empty_week">Шинэчлэгдлээ: энэ долоо хоногт хичээл байхгүй</string>
     <string name="refresh_ok_count">Хуваарь шинэчлэгдлээ — долоо хоногийн хичээл: %1$d</string>
-    <string name="refresh_no_connection">kabinet.kgeu.ru-тай холбогдохгүй байна — хадгалсан кэш харагдаж байна</string>
+    <string name="refresh_no_connection">Хуваарийн серверт холбогдохгүй байна — хадгалсан кэш харагдаж байна</string>
     <string name="refresh_network">Сүлжээ боломжгүй — хадгалсан кэш харагдаж байна</string>
     <string name="refresh_error">Шинэчлэлийн алдаа: %1$s</string>
     <string name="err_unknown_cause">үл мэдэгдэх шалтгаан</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">Сэрүүлэг тавихаа мартуузай</string>
     <string name="notif_reminder_text">Маргааш, %1$s: хичээл %2$s — %3$s. Сэрүүлэг тавихаа мартуузай.</string>
     <string name="notif_sync_title">Хуваарийн синхрончлал</string>
-    <string name="notif_sync_text">KGEU-ийн хуваарийг шинэчилж байна</string>
+    <string name="notif_sync_text">Хуваарийг шинэчилж байна</string>
     <string name="notif_details_room">%1$s, өрөө %2$s</string>
     <string name="notif_missed_title">Сэрүүлэг алгассан</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">«Стандарт» горим сэрүүлгийг шөнө бүр дахин тавьдаг — аппад 00:05-д дэвсгэрт ажиллах хэрэгтэй.</string>
 
     <!-- ==== Тохиргоо: аппын тухай ==== -->
-    <string name="about_version">KGEU Авто сэрүүлэг · v%1$s</string>
-    <string name="about_data">Хуваарийн өгөгдөл: албан ёсны kabinet.kgeu.ru API. Апп нь KGEU-тэй холбоогүй.</string>
+    <string name="about_version">Авто сэрүүлэг · v%1$s</string>
+    <string name="about_data">Хуваарийн өгөгдөл: боловсролын байгууллагын албан ёсны нээлттэй API. Апп нь боловсролын байгууллагуудтай холбоогүй.</string>
     <!-- 0.11.0, SET-16: зохиогчийн эрх нөөцөөс (бүх хэл дээр ижил — брэнд/лиценз) -->
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">GitHub репозитор</string>
@@ -346,5 +347,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nТохиргоо → Батерей → Апп асаах → Авто сэрүүлэг → Гараар удирдах: «Шууд бусаар асаахыг зөвшөөрөх» зэрэг бүх шилжүүлэгийг асаана уу; байвал «Түгжээний дэлгэцэн дээр харуулах» зөвшөөрлийг өгнө үү.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nТохиргоо → Апп → Апп удирдлага → Авто сэрүүлэг → Автоматаар асаах зөвшөөрөл: «Автоматаар асаахыг зөвшөөрөх», «Поп-ап цонхыг зөвшөөрөх», «Түгжээний дэлгэцэн дээр харуулах» асаана уу.</string>
     <string name="autostart_lock_generic">Бусад хальс:\nаппын шинж чанарт «Түгжээний дэлгэцэн дээр харуулах», «Бусад цонхны дээр харуулах» зөвшөөрлийг байвал өгнө үү — эс тэгвэл дуу зөвхөн түгжээг тайлсны дараа гарна.</string>
-    <string name="autostart_lock_overlay">Мөнөөс заавал «Бусад цонхны дээр харуулах» зөвшөөрлийг өгнө үү (нэр нь «Draw over other apps» байж болно): Тохиргоо → Апп → Бүх апп → KGEU Авто сэрүүлэг → Бусад зөвшөөрөл. Энэ бол аппыг дэвсгэрээс хонхны дэлгэцийг нээхийг зөвшөөрөх системийн нөхцөл — үүнгүй бол бүтэн дэлгэцийн хонх зөвхөн дэлгэцийг унтраахад апп дэлгэцэн дээр байсан бол гарна.</string>
+    <string name="autostart_lock_overlay">Мөнөөс заавал «Бусад цонхны дээр харуулах» зөвшөөрлийг өгнө үү (нэр нь «Draw over other apps» байж болно): Тохиргоо → Апп → Бүх апп → Авто сэрүүлэг → Бусад зөвшөөрөл. Энэ бол аппыг дэвсгэрээс хонхны дэлгэцийг нээхийг зөвшөөрөх системийн нөхцөл — үүнгүй бол бүтэн дэлгэцийн хонх зөвхөн дэлгэцийг унтраахад апп дэлгэцэн дээр байсан бол гарна.</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Общее ==== -->
-    <string name="app_name">Автобудильник КГЭУ</string>
+    <string name="app_name">Автобудильник</string>
     <string name="action_cancel">Бекор кардан</string>
     <string name="action_ok">ОК</string>
     <string name="action_save">Нигоҳ доштан</string>
@@ -49,8 +49,9 @@
     <!-- ==== Мастер настройки ==== -->
     <string name="setup_step_of">Қадами %1$d аз %2$d</string>
     <string name="setup_welcome_subtitle">Пеш аз параи якум дар соати худи телефон будильник мегузорад — мувофиқи ҷадвали донишгоҳ. Дар як дақиқа танзим мекунем.</string>
-    <string name="setup_university">Донишгоҳи давлатии энергетикии Қазон (КГЭУ)</string>
-    <string name="setup_official_api">API-и расмии kabinet.kgeu.ru</string>
+    <string name="setup_university">Муассисаи таълимӣ</string>
+    <string name="setup_choose_institution">Дар куҷо мехонед?</string>
+    <string name="setup_official_api">API-и расмии умумӣ</string>
     <string name="setup_who_are_you">Кӣ ҳастӣ?</string>
     <string name="role_student">Донишҷӯ</string>
     <string name="role_student_subtitle">Будильник мувофиқи ҷадвали гурӯҳи ман</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Бо калидаки дар поён фаъол кун</string>
     <string name="refreshing">Ҷадвали дарсҳо навсозӣ мешавад…</string>
     <string name="not_loaded_title">Ҷадвали дарсҳо ҳанӯз бор нашудааст</string>
-    <string name="not_loaded_hint">Параҳоро аз kabinet.kgeu.ru кашида биёр — дар ин ҷо вақти бедор шудан пайдо мешавад</string>
+    <string name="not_loaded_hint">Параҳоро аз шабака кашида биёр — дар ин ҷо вақти бедор шудан пайдо мешавад</string>
     <string name="tomorrow_free_title">Фардо пара нест</string>
     <string name="tomorrow_free_sub">будильник гузошта намешавад</string>
     <string name="tomorrow_label">Фардо · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Ҷадвали дарсҳо навсозӣ шуд</string>
     <string name="refresh_empty_week">Навсозӣ шуд: дар ин ҳафта пара нест</string>
     <string name="refresh_ok_count">Ҷадвали дарсҳо навсозӣ шуд — параҳо дар ҳафта: %1$d</string>
-    <string name="refresh_no_connection">Бо kabinet.kgeu.ru алоқа нест — кэши нигоҳдоришуда нишон дода мешавад</string>
+    <string name="refresh_no_connection">Бо сервери ҷадвал алоқа нест — кэши нигоҳдоришуда нишон дода мешавад</string>
     <string name="refresh_network">Шабака дастрас нест — кэши нигоҳдоришуда нишон дода мешавад</string>
     <string name="refresh_error">Хатогии навсозӣ: %1$s</string>
     <string name="err_unknown_cause">сабаби номаълум</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">Будильник гузоштанро фаромӯш накун</string>
     <string name="notif_reminder_text">Фардо, %1$s: пара соати %2$s — %3$s. Будильник гузоштанро фаромӯш накун.</string>
     <string name="notif_sync_title">Ҳамоҳангсозии ҷадвали дарсҳо</string>
-    <string name="notif_sync_text">Ҷадвали дарсҳои КГЭУ навсозӣ мешавад</string>
+    <string name="notif_sync_text">Ҷадвали дарсҳо навсозӣ мешавад</string>
     <string name="notif_details_room">%1$s, ауд. %2$s</string>
     <string name="notif_missed_title">Будильник гузашта шуд</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">Реҷаи «Стандарт» ҳар шаб будильникро азнав мегузорад — барнома бояд дар соати 00:05 дар фон оғоз шавад.</string>
 
     <!-- ==== Настройки: о приложении ==== -->
-    <string name="about_version">Автобудильник КГЭУ · v%1$s</string>
-    <string name="about_data">Иттилооти ҷадвали дарсҳо: API-и расмии kabinet.kgeu.ru. Барнома бо КГЭУ алоқаи расмӣ надорад.</string>
+    <string name="about_version">Автобудильник · v%1$s</string>
+    <string name="about_data">Иттилооти ҷадвали дарсҳо: API-и расмии умумии муассисаи таълимӣ. Барнома бо муассисаҳои таълимӣ алоқа надорад.</string>
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">Репозиторий дар GitHub</string>
 
@@ -345,5 +346,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nТанзимот → Батарея → Оғози барномаҳо → Авто-будильник → Идораи дастӣ: ҳамаи тугмаро, аз ҷумла «Иҷозати оғози васеъ», фаъол кунед; агар бошад, «Нишон дар экрани блоккунӣ»-ро иҷозат диҳед.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nТанзимот → Барномаҳо → Идораи барномаҳо → Авто-будильник → Иҷозатҳои оғози худкор: «Иҷозати оғози худкор», «Иҷозати равзанаҳои popup» ва «Нишон дар экрани блоккунӣ»-ро фаъол кунед.</string>
     <string name="autostart_lock_generic">Пӯстҳои дигар:\nдар хусусиятҳои барнома иҷозатҳои «Нишон дар экрани блоккунӣ» ва «Болои равзанаҳои дигар»-ро диҳед — вагарна занг танҳо пас аз кушодани қулф пайдо мешавад.</string>
-    <string name="autostart_lock_overlay">ва ҳатман иҷозати «Болои равзанаҳои дигар»-ро диҳед (номаш «Display over other apps» метавонад бошад): Танзимот → Барномаҳо → Ҳамаи барномаҳо → Автобудильник КГЭУ → Иҷозатҳои дигар. Ин истиснои системавӣ аст, ки ба барнома кушодани экрани занг аз фона иҷозат медиҳад — вагарна занги тамоми экран танҳо вақте пайдо мешавад, ки ҳангоми хомӯш кардани экран барнома дар экран буд.</string>
+    <string name="autostart_lock_overlay">ва ҳатман иҷозати «Болои равзанаҳои дигар»-ро диҳед (номаш «Display over other apps» метавонад бошад): Танзимот → Барномаҳо → Ҳамаи барномаҳо → Автобудильник → Иҷозатҳои дигар. Ин истиснои системавӣ аст, ки ба барнома кушодани экрани занг аз фона иҷозат медиҳад — вагарна занги тамоми экран танҳо вақте пайдо мешавад, ки ҳангоми хомӯш кардани экран барнома дар экран буд.</string>
 </resources>

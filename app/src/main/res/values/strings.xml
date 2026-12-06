@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Общее ==== -->
-    <string name="app_name">Автобудильник КГЭУ</string>
+    <string name="app_name">Автобудильник</string>
     <string name="action_cancel">Отмена</string>
     <string name="action_ok">ОК</string>
     <string name="action_save">Сохранить</string>
@@ -49,8 +49,9 @@
     <!-- ==== Мастер настройки ==== -->
     <string name="setup_step_of">Шаг %1$d из %2$d</string>
     <string name="setup_welcome_subtitle">Ставит будильник в стоковые часы перед первой парой — по расписанию университета. Настроим за минуту.</string>
-    <string name="setup_university">Казанский государственный энергетический университет (КГЭУ)</string>
-    <string name="setup_official_api">официальный API kabinet.kgeu.ru</string>
+    <string name="setup_university">Учебное заведение</string>
+    <string name="setup_choose_institution">Где вы учитесь?</string>
+    <string name="setup_official_api">официальное публичное API</string>
     <string name="setup_who_are_you">Кто вы?</string>
     <string name="role_student">Студент</string>
     <string name="role_student_subtitle">Будильник по расписанию моей группы</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Включите тумблером ниже</string>
     <string name="refreshing">Обновляем расписание…</string>
     <string name="not_loaded_title">Расписание ещё не загружено</string>
-    <string name="not_loaded_hint">Подтяните пары из kabinet.kgeu.ru — здесь появится время подъёма</string>
+    <string name="not_loaded_hint">Подтяните пары из сети — здесь появится время подъёма</string>
     <string name="tomorrow_free_title">Завтра пар нет</string>
     <string name="tomorrow_free_sub">будильник не ставится</string>
     <string name="tomorrow_label">Завтра · %1$s</string>
@@ -131,7 +132,7 @@
     <string name="msg_refreshed">Расписание обновлено</string>
     <string name="refresh_empty_week">Обновлено: пар на этой неделе нет</string>
     <string name="refresh_ok_count">Расписание обновлено — пар на неделе: %1$d</string>
-    <string name="refresh_no_connection">Нет связи с kabinet.kgeu.ru — показан сохранённый кэш</string>
+    <string name="refresh_no_connection">Нет связи с сервером расписания — показан сохранённый кэш</string>
     <string name="refresh_network">Сеть недоступна — показан сохранённый кэш</string>
     <string name="refresh_error">Ошибка обновления: %1$s</string>
     <string name="err_unknown_cause">неизвестная причина</string>
@@ -159,7 +160,7 @@
     <string name="notif_reminder_title">Не забудьте поставить будильник</string>
     <string name="notif_reminder_text">Завтра, %1$s: пара в %2$s — %3$s. Не забудьте поставить будильник.</string>
     <string name="notif_sync_title">Синхронизация расписания</string>
-    <string name="notif_sync_text">Обновляем расписание КГЭУ</string>
+    <string name="notif_sync_text">Обновляем расписание</string>
     <string name="notif_details_room">%1$s, ауд. %2$s</string>
     <string name="notif_missed_title">Будильник пропущен</string>
 
@@ -315,8 +316,8 @@
     <string name="autostart_lock_overlay">И обязательно «Отображение поверх других окон» (может называться «Поверх других окон» / «Display over other apps»): Настройки → Приложения → Все приложения → Автобудильник → Другие разрешения. Это системное исключение, разрешающее приложению открывать экран звонка из фона — без него полноэкранный звонок появляется только если приложение было на экране в момент выключения экрана.</string>
 
     <!-- ==== Настройки: о приложении ==== -->
-    <string name="about_version">Автобудильник КГЭУ · v%1$s</string>
-    <string name="about_data">Данные расписания: официальный API kabinet.kgeu.ru. Приложение не аффилировано с КГЭУ.</string>
+    <string name="about_version">Автобудильник · v%1$s</string>
+    <string name="about_data">Данные расписания: официальное публичное API учебного заведения. Приложение не аффилировано с учебными заведениями.</string>
     <!-- 0.11.0, SET-16: копирайт из ресурсов (одинаковый во всех локалях — бренд/лицензия) -->
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">Репозиторий на GitHub</string>

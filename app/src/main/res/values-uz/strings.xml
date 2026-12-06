@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== General ==== -->
-    <string name="app_name">KGEU avtobudilnigi</string>
+    <string name="app_name">Avtobudilnik</string>
     <string name="action_cancel">Bekor qilish</string>
     <string name="action_ok">OK</string>
     <string name="action_save">Saqlash</string>
@@ -49,8 +49,9 @@
     <!-- ==== Setup wizard ==== -->
     <string name="setup_step_of">Qadam %1$d/%2$d</string>
     <string name="setup_welcome_subtitle">Universitet dars jadvali boʻyicha birinchi paradan oldin telefonning standart soat ilovasiga budilnik qoʻyadi. Bir daqiqada sozlab olamiz.</string>
-    <string name="setup_university">Qozon davlat energetika universiteti (KGEU)</string>
-    <string name="setup_official_api">kabinet.kgeu.ru rasmiy APIsi</string>
+    <string name="setup_university">O‘quv muassasasi</string>
+    <string name="setup_choose_institution">Qayerda o‘qiysiz?</string>
+    <string name="setup_official_api">rasmiy ochiq API</string>
     <string name="setup_who_are_you">Kimsan?</string>
     <string name="role_student">Talaba</string>
     <string name="role_student_subtitle">Budilnik — guruhim dars jadvali boʻyicha</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Pastdagi tugma orqali yoqib qoʻy</string>
     <string name="refreshing">Dars jadvali yangilanmoqda…</string>
     <string name="not_loaded_title">Dars jadvali hali yuklanmagan</string>
-    <string name="not_loaded_hint">kabinet.kgeu.ru saytidan paralarni tortib ol — bu yerda uygʻonish vaqti koʻrinadi</string>
+    <string name="not_loaded_hint">Paralarni tarmoqdan tortib ol — bu yerda uygʻonish vaqti koʻrinadi</string>
     <string name="tomorrow_free_title">Ertaga paralar yoʻq</string>
     <string name="tomorrow_free_sub">budilnik qoʻyilmaydi</string>
     <string name="tomorrow_label">Ertaga · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Dars jadvali yangilandi</string>
     <string name="refresh_empty_week">Yangilandi: bu haftada paralar yoʻq</string>
     <string name="refresh_ok_count">Dars jadvali yangilandi — haftadagi paralar: %1$d</string>
-    <string name="refresh_no_connection">kabinet.kgeu.ru bilan aloqa yoʻq — saqlangan kesh koʻrsatilgan</string>
+    <string name="refresh_no_connection">Jadval serveri bilan aloqa yoʻq — saqlangan kesh koʻrsatilgan</string>
     <string name="refresh_network">Tarmoq mavjud emas — saqlangan kesh koʻrsatilgan</string>
     <string name="refresh_error">Yangilashda xatolik: %1$s</string>
     <string name="err_unknown_cause">nomaʼlum sabab</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">Budilnik qoʻyishni unutma</string>
     <string name="notif_reminder_text">Ertaga, %1$s: para %2$s da — %3$s. Budilnik qoʻyishni unutma.</string>
     <string name="notif_sync_title">Dars jadvalini sinxronlash</string>
-    <string name="notif_sync_text">KGEU dars jadvalini yangilaymiz</string>
+    <string name="notif_sync_text">Dars jadvali yangilanmoqda</string>
     <string name="notif_details_room">%1$s, xona %2$s</string>
     <string name="notif_missed_title">Budilnik oʻtkazib yuborildi</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">«Standart» rejimi budilnikni har kechasi qayta qoʻyadi — ilovaga 00:05 da fonda ishga tushish kerak.</string>
 
     <!-- ==== Settings: about ==== -->
-    <string name="about_version">KGEU avtobudilnigi · v%1$s</string>
-    <string name="about_data">Dars jadvali maʼlumotlari: kabinet.kgeu.ru rasmiy APIsi. Ilova KGEU bilan bogʻliq emas.</string>
+    <string name="about_version">Avtobudilnik · v%1$s</string>
+    <string name="about_data">Dars jadvali maʼlumotlari: o‘quv muassasasining rasmiy ochiq APIsi. Ilova o‘quv muassasalari bilan bogʻliq emas.</string>
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">GitHub repozitoriysi</string>
 
@@ -345,5 +346,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nSozlamalar → Batareya → Ilovalarni ishga tushirish → Avto-budilnik → Qoʻlda boshqarish: barcha kalitlarni, shu jumladan «Bilvosita ishga tushirishga ruxsat»ni yoqing; boʻlsa, «Blok ekranda koʻrsatish» ruxsatini bering.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nSozlamalar → Ilovalar → Ilovalarni boshqarish → Avto-budilnik → Avtoishga tushirish ruxsatlari: «Avtoishga tushirishga ruxsat», «Pop-up oynalarga ruxsat» va «Blok ekranda koʻrsatish»ni yoqing.</string>
     <string name="autostart_lock_generic">Boshqa qobiqlar:\nilova xususiyatlarida «Blok ekranda koʻrsatish» va «Boshqa oynalar ustida» ruxsatlarini bering — aks holda jiringash faqat qulfni ochgach paydo boʻladi.</string>
-    <string name="autostart_lock_overlay">Va albatta «Boshqa oynalar ustida» ruxsatini bering (nomi «Display over other apps» boʻlishi mumkin): Sozlamalar → Ilovalar → Barcha ilovalar → KGEU avtobudilnigi → Boshqa ruxsatlar. Bu ilovaga fon jiringash ekranini ochishga tizimli ruxsat — boʻlmasa toʻliq ekranli jiringash ekranni oʻchirganda ilova ekranda boʻlsa faqat paydo boʻladi.</string>
+    <string name="autostart_lock_overlay">Va albatta «Boshqa oynalar ustida» ruxsatini bering (nomi «Display over other apps» boʻlishi mumkin): Sozlamalar → Ilovalar → Barcha ilovalar → Avtobudilnik → Boshqa ruxsatlar. Bu ilovaga fon jiringash ekranini ochishga tizimli ruxsat — boʻlmasa toʻliq ekranli jiringash ekranni oʻchirganda ilova ekranda boʻlsa faqat paydo boʻladi.</string>
 </resources>

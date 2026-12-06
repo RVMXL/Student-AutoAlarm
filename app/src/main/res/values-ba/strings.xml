@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Общее ==== -->
-    <string name="app_name">Автобудильник КГЭУ</string>
+    <string name="app_name">Автобудильник</string>
     <string name="action_cancel">Кире алыу</string>
     <string name="action_ok">ОК</string>
     <string name="action_save">Һаҡлау</string>
@@ -49,8 +49,9 @@
     <!-- ==== Мастер настройки ==== -->
     <string name="setup_step_of">Аҙым %1$d / %2$d</string>
     <string name="setup_welcome_subtitle">Университет расписание буйынса беренсе пара алдынан телефондың ҡәғәҙәтге сәғәт ҡушымтаһында будильник ҡуя. Бер минутта көйләп бөтөрбөҙ.</string>
-    <string name="setup_university">Ҡазан дәүләт энергетика университеты (КГЭУ)</string>
-    <string name="setup_official_api">kabinet.kgeu.ru рәсми API-һы</string>
+    <string name="setup_university">Уҡыу йорто</string>
+    <string name="setup_choose_institution">Ҡайҙа уҡыйһығыҙ?</string>
+    <string name="setup_official_api">рәсми асыҡ API</string>
     <string name="setup_who_are_you">Һин кем?</string>
     <string name="role_student">Студент</string>
     <string name="role_student_subtitle">Минең группа расписание буйынса будильник</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Аҫтағы тумблер менән ҡабыҙ</string>
     <string name="refreshing">Расписание яңыртыла…</string>
     <string name="not_loaded_title">Расписание әлегә тейәлмәгән</string>
-    <string name="not_loaded_hint">kabinet.kgeu.ru сайтынан параларҙы тейә — бында уяныу ваҡыты күренәсәк</string>
+    <string name="not_loaded_hint">Параларҙы селтәрҙән тейә — бында уяныу ваҡыты күренәсәк</string>
     <string name="tomorrow_free_title">Иртәгә паралар юҡ</string>
     <string name="tomorrow_free_sub">будильник ҡуйылмай</string>
     <string name="tomorrow_label">Иртәгә · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Расписание яңыртылды</string>
     <string name="refresh_empty_week">Яңыртылды: был аҙнала паралар юҡ</string>
     <string name="refresh_ok_count">Расписание яңыртылды — аҙнала паралар: %1$d</string>
-    <string name="refresh_no_connection">kabinet.kgeu.ru менән бәйләнеш юҡ — һаҡланған кэш күрһәтелә</string>
+    <string name="refresh_no_connection">Расписание серверы менән бәйләнеш юҡ — һаҡланған кэш күрһәтелә</string>
     <string name="refresh_network">Сеть юҡ — һаҡланған кэш күрһәтелә</string>
     <string name="refresh_error">Яңыртыу хатаһы: %1$s</string>
     <string name="err_unknown_cause">билдәһеҙ сәбәп</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">Будильник ҡуйырға онотма</string>
     <string name="notif_reminder_text">Иртәгә, %1$s: пара сәғәт %2$s — %3$s. Будильник ҡуйырға онотма.</string>
     <string name="notif_sync_title">Расписание синхронизацияһы</string>
-    <string name="notif_sync_text">КГЭУ расписаниеһын яңыртабыҙ</string>
+    <string name="notif_sync_text">Расписаниены яңыртабыҙ</string>
     <string name="notif_details_room">%1$s, ауд. %2$s</string>
     <string name="notif_missed_title">Будильник үткәрелде</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">«Стандарт» режимы будильникды һәр төн күсереп ҡуя — ҡушымтаға 00:05-тә фонта башланыу кәрәк.</string>
 
     <!-- ==== Настройки: о приложении ==== -->
-    <string name="about_version">Автобудильник КГЭУ · v%1$s</string>
-    <string name="about_data">Расписание мәғлүмәттәре: kabinet.kgeu.ru рәсми API-һы. Ҡушымта КГЭУ менән бәйле түгел.</string>
+    <string name="about_version">Автобудильник · v%1$s</string>
+    <string name="about_data">Расписание мәғлүмәттәре: уҡыу йортоноң рәсми асыҡ API-һы. Ҡушымта уҡыу йорттары менән бәйле түгел.</string>
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">GitHub-тағы репозиторий</string>
 
@@ -345,5 +346,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nКөйләүҙәр → Батарея → Ҡушымталарҙы ебәреү → Авто-будильник → Ҡул менән идара итеү: «Ситләтеп ебәрергә рөхсәт итеү» түңәрәген дә, бөтәһен дә ҡабыҙырға; булһа, «Блокировка экранында күрһәтеү» рөхсәтен бирергә.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nКөйләүҙәр → Ҡушымталар → Ҡушымталар менән идара итеү → Авто-будильник → Автоебәреү рөхсәттәре: «Автоебәрергә рөхсәт итеү», «Popup тәҙрәләргә рөхсәт итеү» һәм «Блокировка экранында күрһәтеү» ҡабыҙырға.</string>
     <string name="autostart_lock_generic">Башҡа тышлыҡтар:\nҡушымта үҙенсәлектәрендә «Блокировка экранында күрһәтеү» һәм «Башҡа тәҙрәләр өҫтөндә» рөхсәттәрен бирергә — юғиһә шылтырау бары тик ҡолоасырҙан һуң күренәсәк.</string>
-    <string name="autostart_lock_overlay">Ә мотлаҡ «Башҡа тәҙрәләр өҫтөндә» рөхсәтен бирегеҙ (исеме «Display over other apps» булыуы мөмкин): Көйләүҙәр → Ҡушымталар → Барлыҡ ҡушымталар → Автобудильник КГЭУ → Башҡа рөхсәттәр. Был системаның ҡушымтаға фонан шылтырау экранын асырға рөхсәте — булмаһа, тулы экранлы шылтырау бары тик экранды һүндергәндә ҡушымта экранда булһа ғына күренәсәк.</string>
+    <string name="autostart_lock_overlay">Ә мотлаҡ «Башҡа тәҙрәләр өҫтөндә» рөхсәтен бирегеҙ (исеме «Display over other apps» булыуы мөмкин): Көйләүҙәр → Ҡушымталар → Барлыҡ ҡушымталар → Автобудильник → Башҡа рөхсәттәр. Был системаның ҡушымтаға фонан шылтырау экранын асырға рөхсәте — булмаһа, тулы экранлы шылтырау бары тик экранды һүндергәндә ҡушымта экранда булһа ғына күренәсәк.</string>
 </resources>

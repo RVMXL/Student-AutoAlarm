@@ -1,4 +1,4 @@
-// Корневой build-скрипт UniAutoAlarm-KGEU
+// Корневой build-скрипт Student-AutoAlarm
 // Плагины объявлены в gradle/libs.versions.toml (version catalog)
 plugins {
     alias(libs.plugins.android.application) apply false

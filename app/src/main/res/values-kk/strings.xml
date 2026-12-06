@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Общее ==== -->
-    <string name="app_name">ҚазЭУ автооятқышы</string>
+    <string name="app_name">Автооятқыш</string>
     <string name="action_cancel">Болдырмау</string>
     <string name="action_ok">ОК</string>
     <string name="action_save">Сақтау</string>
@@ -49,8 +49,9 @@
     <!-- ==== Мастер настройки ==== -->
     <string name="setup_step_of">Қадам %1$d / %2$d</string>
     <string name="setup_welcome_subtitle">Университет кестесі бойынша бірінші жұптың алдында телефонның жүйелік сағат қолданбасына оятқыш қояды. Бір минутта баптап аламыз.</string>
-    <string name="setup_university">Қазан мемлекеттік энергетика университеті (КГЭУ)</string>
-    <string name="setup_official_api">kabinet.kgeu.ru ресми API</string>
+    <string name="setup_university">Оқу мекемесі</string>
+    <string name="setup_choose_institution">Қайда оқисыз?</string>
+    <string name="setup_official_api">ресми ашық API</string>
     <string name="setup_who_are_you">Кімсің?</string>
     <string name="role_student">Студент</string>
     <string name="role_student_subtitle">Тобымның кестесі бойынша оятқыш</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Төмендегі ажыратқышпен қос</string>
     <string name="refreshing">Кесте жаңартылуда…</string>
     <string name="not_loaded_title">Кесте әлі жүктелмеген</string>
-    <string name="not_loaded_hint">kabinet.kgeu.ru сайтынан жұптарды тартып ал — осында ояну уақыты пайда болады</string>
+    <string name="not_loaded_hint">Жұптарды желіден тартып ал — осында ояну уақыты пайда болады</string>
     <string name="tomorrow_free_title">Ертең жұп жоқ</string>
     <string name="tomorrow_free_sub">оятқыш қойылмайды</string>
     <string name="tomorrow_label">Ертең · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Кесте жаңартылды</string>
     <string name="refresh_empty_week">Жаңартылды: осы аптада жұп жоқ</string>
     <string name="refresh_ok_count">Кесте жаңартылды — аптадағы жұптар: %1$d</string>
-    <string name="refresh_no_connection">kabinet.kgeu.ru сайтымен байланыс жоқ — сақталған кэш көрсетілді</string>
+    <string name="refresh_no_connection">Кесте серверімен байланыс жоқ — сақталған кэш көрсетілді</string>
     <string name="refresh_network">Желі қолжетімсіз — сақталған кэш көрсетілді</string>
     <string name="refresh_error">Жаңарту қатесі: %1$s</string>
     <string name="err_unknown_cause">белгісіз себеп</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">Оятқыш қоюды ұмытпа</string>
     <string name="notif_reminder_text">Ертең, %1$s: жұп сағат %2$s — %3$s. Оятқыш қоюды ұмытпа.</string>
     <string name="notif_sync_title">Кестені синхрондау</string>
-    <string name="notif_sync_text">КГЭУ кестесі жаңартылуда</string>
+    <string name="notif_sync_text">Кесте жаңартылуда</string>
     <string name="notif_details_room">%1$s, ауд. %2$s</string>
     <string name="notif_missed_title">Оятқыш өткізіп алынды</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">«Стандарт» режимі оятқышты әр түнде қайта қояды — қолданбаға сағат 00:05-те фондада іске қосылу қажет.</string>
 
     <!-- ==== Настройки: о приложении ==== -->
-    <string name="about_version">ҚазЭУ автооятқышы · v%1$s</string>
-    <string name="about_data">Кесте деректері: kabinet.kgeu.ru ресми API. Қолданба КГЭУ-мен ешқандай байланыста емес.</string>
+    <string name="about_version">Автооятқыш · v%1$s</string>
+    <string name="about_data">Кесте деректері: оқу мекемесінің ресми ашық API. Қолданба оқу мекемелерімен ешқандай байланыста емес.</string>
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">GitHub репозиторийі</string>
 
@@ -345,5 +346,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nПараметрлер → Батарея → Қолданбаларды іске қосу → Автооятқыш → Қолмен басқару: барлық ажыратқыштарды, соның ішінде «Жанама іске қосуға рұқсат ету» қосыңыз; болса, «Бұғаттау экранында көрсету» рұқсатын беріңіз.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nПараметрлер → Қолданбалар → Қолданбаларды басқару → Автооятқыш → Автозапуск рұқсаттары: «Автозапускқа рұқсат ету», «Қалқымалы терезелерге рұқсат ету» және «Бұғаттау экранында көрсету» қосыңыз.</string>
     <string name="autostart_lock_generic">Басқа қабықтар:\nқолданба қасиеттерінде «Бұғаттау экранында көрсету» және «Басқа терезелердің үстінде» рұқсаттарын беріңіз — әйтпесе қоңырау тек бұғаттамадан кейін пайда болады.</string>
-    <string name="autostart_lock_overlay">Және міндетті түрде «Басқа терезелердің үстінде» рұқсатын беріңіз (аты «Display over other apps» болуы мүмкін): Параметрлер → Қолданбалар → Барлық қолданбалар → ҚазЭУ автооятқышы → Басқа рұқсаттар. Бұл қолданбаға фоннан қоңырау экранын ашуға жүйелік рұқсат — болмаса толық экранды қоңырау экранды өшіргенде қолданба экранда болса ғана пайда болады.</string>
+    <string name="autostart_lock_overlay">Және міндетті түрде «Басқа терезелердің үстінде» рұқсатын беріңіз (аты «Display over other apps» болуы мүмкін): Параметрлер → Қолданбалар → Барлық қолданбалар → Автооятқыш → Басқа рұқсаттар. Бұл қолданбаға фоннан қоңырау экранын ашуға жүйелік рұқсат — болмаса толық экранды қоңырау экранды өшіргенде қолданба экранда болса ғана пайда болады.</string>
 </resources>

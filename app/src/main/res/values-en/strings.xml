@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== General ==== -->
-    <string name="app_name">KGEU Auto-Alarm</string>
+    <string name="app_name">Auto Alarm</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_ok">OK</string>
     <string name="action_save">Save</string>
@@ -49,8 +49,9 @@
     <!-- ==== Setup wizard ==== -->
     <string name="setup_step_of">Step %1$d of %2$d</string>
     <string name="setup_welcome_subtitle">Sets an alarm in the built-in Clock app before your first class — based on your university schedule. Setup takes a minute.</string>
-    <string name="setup_university">Kazan State Power Engineering University (KGEU)</string>
-    <string name="setup_official_api">official kabinet.kgeu.ru API</string>
+    <string name="setup_university">Educational institution</string>
+    <string name="setup_choose_institution">Where do you study?</string>
+    <string name="setup_official_api">official public API</string>
     <string name="setup_who_are_you">Who are you?</string>
     <string name="role_student">Student</string>
     <string name="role_student_subtitle">Alarm based on my group\'s schedule</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Turn it on with the toggle below</string>
     <string name="refreshing">Refreshing the schedule…</string>
     <string name="not_loaded_title">Schedule not loaded yet</string>
-    <string name="not_loaded_hint">Pull your classes from kabinet.kgeu.ru — your wake-up time will appear here</string>
+    <string name="not_loaded_hint">Pull your classes from the network — your wake-up time will appear here</string>
     <string name="tomorrow_free_title">No classes tomorrow</string>
     <string name="tomorrow_free_sub">no alarm will be set</string>
     <string name="tomorrow_label">Tomorrow · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Schedule updated</string>
     <string name="refresh_empty_week">Updated: no classes this week</string>
     <string name="refresh_ok_count">Schedule updated — classes this week: %1$d</string>
-    <string name="refresh_no_connection">Can\'t reach kabinet.kgeu.ru — showing the saved cache</string>
+    <string name="refresh_no_connection">Can\'t reach the schedule server — showing the saved cache</string>
     <string name="refresh_network">Network unavailable — showing the saved cache</string>
     <string name="refresh_error">Update error: %1$s</string>
     <string name="err_unknown_cause">unknown reason</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">Don\'t forget to set an alarm</string>
     <string name="notif_reminder_text">Tomorrow, %1$s: class at %2$s — %3$s. Don\'t forget to set an alarm.</string>
     <string name="notif_sync_title">Schedule sync</string>
-    <string name="notif_sync_text">Updating the KGEU schedule</string>
+    <string name="notif_sync_text">Updating the schedule</string>
     <string name="notif_details_room">%1$s, room %2$s</string>
     <string name="notif_missed_title">Alarm missed</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">Standard mode reschedules the alarm every night — the app needs to run in the background at 00:05.</string>
 
     <!-- ==== Settings: about ==== -->
-    <string name="about_version">KGEU Auto-Alarm · v%1$s</string>
-    <string name="about_data">Schedule data: official kabinet.kgeu.ru API. The app is not affiliated with KGEU.</string>
+    <string name="about_version">Auto Alarm · v%1$s</string>
+    <string name="about_data">Schedule data: the institution\'s official public API. The app is not affiliated with educational institutions.</string>
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">GitHub repository</string>
 
@@ -345,5 +346,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nSettings → Battery → App launch → Auto-Alarm → Manage manually: turn on all toggles, including «Allow indirect launch», and grant «Show on lock screen» if available.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nSettings → Apps → App management → Auto-Alarm → Auto-launch permissions: enable «Allow auto-launch», «Allow pop-up windows» and «Show on lock screen».</string>
     <string name="autostart_lock_generic">Other shells:\nin the app\'s settings enable «Show on lock screen» and «Display over other apps» permissions if available — otherwise the ring appears only after unlock.</string>
-    <string name="autostart_lock_overlay">And be sure to enable «Display over other apps» (may be called «Draw over other apps»): Settings → Apps → All apps → KGEU Auto-Alarm → Other permissions. This is the system-level exemption that lets the app open the ring screen from the background — without it the full-screen ring appears only if the app was on screen when the display was turned off.</string>
+    <string name="autostart_lock_overlay">And be sure to enable «Display over other apps» (may be called «Draw over other apps»): Settings → Apps → All apps → Auto Alarm → Other permissions. This is the system-level exemption that lets the app open the ring screen from the background — without it the full-screen ring appears only if the app was on screen when the display was turned off.</string>
 </resources>

@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Сеть: API расписания kabinet.kgeu.ru -->
+    <!-- Сеть: открытые API расписания учебных заведений -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- КРИТИЧНО для постановки будильника: без этого разрешения стоковые часы
          (AOSP/ColorOS/MIUI) МОЛЧА игнорируют ACTION_SET_ALARM — главная причина

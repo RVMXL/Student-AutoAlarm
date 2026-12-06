@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Общее ==== -->
-    <string name="app_name">КГЭУ автоояткычы</string>
+    <string name="app_name">Автоояткыч</string>
     <string name="action_cancel">Жокко чыгаруу</string>
     <string name="action_ok">ОК</string>
     <string name="action_save">Сактоо</string>
@@ -49,8 +49,9 @@
     <!-- ==== Мастер настройки ==== -->
     <string name="setup_step_of">Кадам %1$d / %2$d</string>
     <string name="setup_welcome_subtitle">Университеттин кестеси боюнча биринчи жуптун алдында телефоннун системалык саат колдонмосуна ояткыч коёт. Бир мүнөттө баптап алабыз.</string>
-    <string name="setup_university">Казан мамлекеттик энергетика университети (КГЭУ)</string>
-    <string name="setup_official_api">kabinet.kgeu.ru расмий API</string>
+    <string name="setup_university">Окуу мекемеси</string>
+    <string name="setup_choose_institution">Кайда окуйсуз?</string>
+    <string name="setup_official_api">расмий ачык API</string>
     <string name="setup_who_are_you">Кимсин?</string>
     <string name="role_student">Студент</string>
     <string name="role_student_subtitle">Тобумдун кестеси боюнча ояткыч</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Төмөнкү которгуч менен күйгүз</string>
     <string name="refreshing">Кесте жаңыртылууда…</string>
     <string name="not_loaded_title">Кесте али жүктөлгөн эмес</string>
-    <string name="not_loaded_hint">kabinet.kgeu.ru сайтынан жуптарды тартып ал — бул жерде оянгу убактысы чыгат</string>
+    <string name="not_loaded_hint">Жуптарды тармактан тартып ал — бул жерде оянгу убактысы чыгат</string>
     <string name="tomorrow_free_title">Эртең жуп жок</string>
     <string name="tomorrow_free_sub">ояткыч коюлбайт</string>
     <string name="tomorrow_label">Эртең · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Кесте жаңыртылды</string>
     <string name="refresh_empty_week">Жаңыртылды: бул аптада жуп жок</string>
     <string name="refresh_ok_count">Кесте жаңыртылды — аптадагы жуптар: %1$d</string>
-    <string name="refresh_no_connection">kabinet.kgeu.ru сайты менен байланыш жок — сакталган кеш көрсөтүлдү</string>
+    <string name="refresh_no_connection">Кесте сервери менен байланыш жок — сакталган кеш көрсөтүлдү</string>
     <string name="refresh_network">Тармак жеткиликсиз — сакталган кеш көрсөтүлдү</string>
     <string name="refresh_error">Жаңыртуу катасы: %1$s</string>
     <string name="err_unknown_cause">белгисиз себеп</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">Ояткыч коюуну унутпа</string>
     <string name="notif_reminder_text">Эртең, %1$s: жуп саат %2$s — %3$s. Ояткыч коюуну унутпа.</string>
     <string name="notif_sync_title">Кестени синхрондоштуруу</string>
-    <string name="notif_sync_text">КГЭУ кестеси жаңыртылууда</string>
+    <string name="notif_sync_text">Кесте жаңыртылууда</string>
     <string name="notif_details_room">%1$s, ауд. %2$s</string>
     <string name="notif_missed_title">Ояткыч өткөрүлүп кетти</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">«Стандарт» режими ояткычты ар түнү кайра коёт — колдонмого саат 00:05-те фондо башталуу керек.</string>
 
     <!-- ==== Настройки: о приложении ==== -->
-    <string name="about_version">КГЭУ автоояткычы · v%1$s</string>
-    <string name="about_data">Кесте маалыматтары: kabinet.kgeu.ru расмий API. Колдонмо КГЭУ менен эч кандай байланышта эмес.</string>
+    <string name="about_version">Автоояткыч · v%1$s</string>
+    <string name="about_data">Кесте маалыматтары: окуу мекемесинин расмий ачык API. Колдонмо окуу мекемелери менен эч кандай байланышта эмес.</string>
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">GitHub-дагы репозиторий</string>
 
@@ -345,5 +346,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nЖөндөөлөр → Батарея → Тиркемелерди жүргүзүү → Автоояткыч → Кол менен башкаруу: «Кыйыр жүргүзүүгө уруксат берүү» дагы, баары дагы күйгүзүңүз; болсо, «Блоктоо экранында көрсөтүү» уруксатын бериңиз.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nЖөндөөлөр → Тиркемелер → Тиркемелерди башкаруу → Автоояткыч → Автожүргүзүү уруксаттары: «Автожүргүзүүгө уруксат берүү», «Калкып чыгуучу терезелерге уруксат берүү» жана «Блоктоо экранында көрсөтүү» күйгүзүңүз.</string>
     <string name="autostart_lock_generic">Башка кабыктар:\nтиркеменин касиеттеринде «Блоктоо экранында көрсөтүү» жана «Башка терезелердин үстүндө» уруксаттарын бериңиз — болбосо эңгилөө гана кулпусун ачкандан кийин пайда болот.</string>
-    <string name="autostart_lock_overlay">Жана милдеттүү түрдө «Башка терезелердин үстүндө» уруксатын бериңиз (аты «Display over other apps» болушу мүмкүн): Жөндөөлөр → Тиркемелер → Бардык тиркемелер → КГЭУ автоояткычы → Башка уруксаттар. Бул тиркемеге фондон эңгилөө экранын ачуга системалык рұқсат — болбосо толук экрандык эңгилөө экранды өчүргөндө тиркеме экранда болсо гана пайда болот.</string>
+    <string name="autostart_lock_overlay">Жана милдеттүү түрдө «Башка терезелердин үстүндө» уруксатын бериңиз (аты «Display over other apps» болушу мүмкүн): Жөндөөлөр → Тиркемелер → Бардык тиркемелер → Автоояткыч → Башка уруксаттар. Бул тиркемеге фондон эңгилөө экранын ачуга системалык рұқсат — болбосо толук экрандык эңгилөө экранды өчүргөндө тиркеме экранда болсо гана пайда болот.</string>
 </resources>

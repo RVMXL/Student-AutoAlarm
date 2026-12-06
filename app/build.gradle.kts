@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "ru.uniautoalarm.kgeu"
+    namespace = "ru.uniautoalarm"
     // 37: требуется линией androidx 2026.09 (navigation 2.10.2, compose 1.12 —
     // AAR-метаданные требуют compileSdk ≥37 и AGP ≥9.1). targetSdk сознательно
     // остался 35: поведенческие изменения новых Android не принимаем до проверки
@@ -19,12 +19,12 @@ android {
     buildToolsVersion = "36.0.0"
 
     defaultConfig {
-        applicationId = "ru.uniautoalarm.kgeu"
+        applicationId = "ru.uniautoalarm"
         minSdk = 26
         targetSdk = 35
-        // Версионирование: versionCode = major*10000 + minor*100 + patch (0.25.3 -> 2503)
-        versionCode = 2503
-        versionName = "0.25.3"
+        // Версионирование: versionCode = major*10000 + minor*100 + patch (0.26.0 -> 2600)
+        versionCode = 2600
+        versionName = "0.26.0"
     }
 
     buildTypes {
@@ -134,7 +134,7 @@ dependencies {
     // WorkManager (фоновая перепроверка расписания)
     implementation(libs.androidx.work.runtime.ktx)
 
-    // Сеть: OkHttp + kotlinx.serialization (API kabinet.kgeu.ru)
+    // Сеть: OkHttp + kotlinx.serialization (открытые API расписания учебных заведений)
     implementation(libs.okhttp)
     implementation(libs.kotlinx.serialization.json)
 

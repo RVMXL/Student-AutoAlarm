@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Ümumi ==== -->
-    <string name="app_name">KGEU Avto-siqnal</string>
+    <string name="app_name">Avto-siqnal</string>
     <string name="action_cancel">Ləğv et</string>
     <string name="action_ok">OK</string>
     <string name="action_save">Yadda saxla</string>
@@ -49,8 +49,9 @@
     <!-- ==== Quraşdırma ustası ==== -->
     <string name="setup_step_of">Addım %1$d / %2$d</string>
     <string name="setup_welcome_subtitle">Universitet cədvəlinə görə ilk dərsdən əvvəl telefonun saatında siqnal qoyur. Quraşdırma bir dəqiqə çəkəcək.</string>
-    <string name="setup_university">Kazan Dövlət Energetika Universiteti (KGEU)</string>
-    <string name="setup_official_api">rəsmi kabinet.kgeu.ru API-si</string>
+    <string name="setup_university">Təhsil müəssisəsi</string>
+    <string name="setup_choose_institution">Harada oxuyursunuz?</string>
+    <string name="setup_official_api">rəsmi açıq API</string>
     <string name="setup_who_are_you">Siz kimsiniz?</string>
     <string name="role_student">Tələbə</string>
     <string name="role_student_subtitle">Qrupumun cədvəlinə görə siqnal</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Aşağıdakı açarla yandırın</string>
     <string name="refreshing">Cədvəl yenilənir…</string>
     <string name="not_loaded_title">Cədvəl hələ yüklənməyib</string>
-    <string name="not_loaded_hint">Dərsləri kabinet.kgeu.ru-dan çəkin — burada oyanma vaxtı görünəcək</string>
+    <string name="not_loaded_hint">Dərsləri şəbəkədən çəkin — burada oyanma vaxtı görünəcək</string>
     <string name="tomorrow_free_title">Sabah dərs yoxdur</string>
     <string name="tomorrow_free_sub">siqnal qoyulmur</string>
     <string name="tomorrow_label">Sabah · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Cədvəl yeniləndi</string>
     <string name="refresh_empty_week">Yeniləndi: bu həftə dərs yoxdur</string>
     <string name="refresh_ok_count">Cədvəl yeniləndi — həftədəki dərslər: %1$d</string>
-    <string name="refresh_no_connection">kabinet.kgeu.ru ilə əlaqə yoxdur — saxlanılan keş göstərilir</string>
+    <string name="refresh_no_connection">Cədvəl serveri ilə əlaqə yoxdur — saxlanılan keş göstərilir</string>
     <string name="refresh_network">Şəbəkə əlçatmazdır — saxlanılan keş göstərilir</string>
     <string name="refresh_error">Yeniləmə xətası: %1$s</string>
     <string name="err_unknown_cause">bilinməyən səbəb</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">Siqnal qoymağı unutmayın</string>
     <string name="notif_reminder_text">Sabah, %1$s: dərs saat %2$s — %3$s. Siqnal qoymağı unutmayın.</string>
     <string name="notif_sync_title">Cədvəlin sinxronizasiyası</string>
-    <string name="notif_sync_text">KGEU cədvəli yenilənir</string>
+    <string name="notif_sync_text">Cədvəl yenilənir</string>
     <string name="notif_details_room">%1$s, otaq %2$s</string>
     <string name="notif_missed_title">Siqnal buraxıldı</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">„Standart“ rejim siqnalı hər gecə yenidən qoyur — tətbiqə 00:05-də fonda işləmək lazımdır.</string>
 
     <!-- ==== Parametrlər: tətbiq haqqında ==== -->
-    <string name="about_version">KGEU Avto-siqnal · v%1$s</string>
-    <string name="about_data">Cədvəl məlumatları: rəsmi kabinet.kgeu.ru API-si. Tətbiq KGEU ilə əlaqəli deyil.</string>
+    <string name="about_version">Avto-siqnal · v%1$s</string>
+    <string name="about_data">Cədvəl məlumatları: təhsil müəssisəsinin rəsmi açıq API-si. Tətbiq təhsil müəssisələri ilə əlaqəli deyil.</string>
     <!-- 0.11.0, SET-16: müəllif hüququ resurslardan (bütün dillərdə eyni — brend/lisenziya) -->
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">GitHub repozitoriyası</string>
@@ -346,5 +347,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nParametrlər → Batareya → Tətbiq başladılması → Avto-siqnal → Əl ilə idarəetmə: «Dolayı başlatmaya icazə» daxil bütün açarları açın; varsa «Kilid ekranında göstər» icazəsini verin.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nParametrlər → Tətbiqlər → Tətbiq idarəetməsi → Avto-siqnal → Avto-başlatma icazələri: «Avto-başlatmaya icazə», «Pop-up pəncərələrə icazə» və «Kilid ekranında göstər» açın.</string>
     <string name="autostart_lock_generic">Digər qabıqlar:\ntətbiq xüsusiyyətlərində «Kilid ekranında göstər» və «Digər pəncərələrin üzərində» icazələrini verin — əks halda zəng yalnız kilidi açdıqdan sonra görünəcək.</string>
-    <string name="autostart_lock_overlay">Və mütləq «Digər pəncərələrin üzərində» icazəsini verin (adı «Draw over other apps» ola bilər): Parametrlər → Tətbiqlər → Bütün tətbiqlər → KGEU Avto-siqnal → Digər icazələr. Bu, tətbiqə zəng ekranını fonddan açmağa imkan verən sistem istisnasıdır — olmadan tam ekran zəng yalnız ekranı söndürəndə tətbiq ekranda olanda görünəcək.</string>
+    <string name="autostart_lock_overlay">Və mütləq «Digər pəncərələrin üzərində» icazəsini verin (adı «Draw over other apps» ola bilər): Parametrlər → Tətbiqlər → Bütün tətbiqlər → Avto-siqnal → Digər icazələr. Bu, tətbiqə zəng ekranını fonddan açmağa imkan verən sistem istisnasıdır — olmadan tam ekran zəng yalnız ekranı söndürəndə tətbiq ekranda olanda görünəcək.</string>
 </resources>

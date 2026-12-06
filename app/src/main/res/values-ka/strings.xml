@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== საერთო ==== -->
-    <string name="app_name">KGEU ავტომაღვიძლი</string>
+    <string name="app_name">ავტომაღვიძლი</string>
     <string name="action_cancel">გაუქმება</string>
     <string name="action_ok">კარგი</string>
     <string name="action_save">შენახვა</string>
@@ -49,8 +49,9 @@
     <!-- ==== მორგების ოსტატი ==== -->
     <string name="setup_step_of">ნაბიჯი %1$d / %2$d</string>
     <string name="setup_welcome_subtitle">უნივერსიტეტის განრიგის მიხედვით დებს მაღვიძლს ტელეფონის საათში პირველ გაკვეთილამდე. მორგება ერთ წუთში ჩავა.</string>
-    <string name="setup_university">ყაზანის სახელმწიფო ენერგეტიკული უნივერსიტეტი (KGEU)</string>
-    <string name="setup_official_api">ოფიციალური kabinet.kgeu.ru API</string>
+    <string name="setup_university">საგანმანათლებლო დაწესებულება</string>
+    <string name="setup_choose_institution">სად სწავლობთ?</string>
+    <string name="setup_official_api">ოფიციალური საჯარო API</string>
     <string name="setup_who_are_you">ვინ ხართ?</string>
     <string name="role_student">სტუდენტი</string>
     <string name="role_student_subtitle">მაღვიძლი ჩემი ჯგუფის განრიგით</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">ჩართეთ ქვემოთა გადამრთველით</string>
     <string name="refreshing">განრიგი ახლდება…</string>
     <string name="not_loaded_title">განრიგი ჯერ ჩატვირთული არაა</string>
-    <string name="not_loaded_hint">გაკვეთილები მიიტანეთ kabinet.kgeu.ru-დან — აქ გამოჩნდება აღდგომის დრო</string>
+    <string name="not_loaded_hint">გაკვეთილები ქსელიდან მიიტანეთ — აქ გამოჩნდება აღდგომის დრო</string>
     <string name="tomorrow_free_title">ხვალ გაკვეთილები არ არის</string>
     <string name="tomorrow_free_sub">მაღვიძლი არ დაიდება</string>
     <string name="tomorrow_label">ხვალ · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">განრიგი განახლდა</string>
     <string name="refresh_empty_week">განახლდა: ამ კვირაში გაკვეთილები არ არის</string>
     <string name="refresh_ok_count">განრიგი განახლდა — გაკვეთილები კვირაში: %1$d</string>
-    <string name="refresh_no_connection">kabinet.kgeu.ru-სთან კავშირი არ არის — ნაჩვენებია შენახული კეში</string>
+    <string name="refresh_no_connection">განრიგის სერვერთან კავშირი არ არის — ნაჩვენებია შენახული კეში</string>
     <string name="refresh_network">ქსელი მიუწვდომელია — ნაჩვენებია შენახული კეში</string>
     <string name="refresh_error">განახლების შეცდომა: %1$s</string>
     <string name="err_unknown_cause">უცნობი მიზეზი</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">არ დაივიწყოთ მაღვიძლის დადება</string>
     <string name="notif_reminder_text">ხვალ, %1$s: გაკვეთილი %2$s — %3$s. არ დაივიწყოთ მაღვიძლის დადება.</string>
     <string name="notif_sync_title">განრიგის სინქრონიზაცია</string>
-    <string name="notif_sync_text">ახლდება KGEU-ის განრიგი</string>
+    <string name="notif_sync_text">ახლდება განრიგი</string>
     <string name="notif_details_room">%1$s, აუდ. %2$s</string>
     <string name="notif_missed_title">მაღვიძლი გამოტოვებულია</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">„სტანდარტული“ რეჟიმი მაღვიძლს ყოველ ღამე გადადებს — აპლიკაციას 00:05-ზე ფონური მუშაობა სჭირდება.</string>
 
     <!-- ==== პარამეტრები: აპლიკაციის შესახებ ==== -->
-    <string name="about_version">KGEU ავტომაღვიძლი · v%1$s</string>
-    <string name="about_data">განრიგის მონაცემები: ოფიციალური kabinet.kgeu.ru API. აპლიკაცია KGEU-სთან არ არის დაკავშირებული.</string>
+    <string name="about_version">ავტომაღვიძლი · v%1$s</string>
+    <string name="about_data">განრიგის მონაცემები: საგანმანათლებლო დაწესებულების ოფიციალური საჯარო API. აპლიკაცია საგანმანათლებლო დაწესებულებებთან არ არის დაკავშირებული.</string>
     <!-- 0.11.0, SET-16: საავტორო უფლება რესურსებიდან (ყველა ენაზე ერთნაირი — ბრენდი/ლიცენზია) -->
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">GitHub-რეპოზიტორია</string>
@@ -350,5 +351,5 @@
 პარამეტრები → აპები → აპების მართვა → ავტომაღვიძლი → ავტოგაშვების ნებართვები: ჩართეთ „ავტოგაშვების დაშვება“, „პოპაპ ფანჯრების დაშვება“ და „ჩაკეტილ ეკრანზე ჩვენება“.</string>
     <string name="autostart_lock_generic">სხვა გარსები:
 აპის თვისებებში მიეცით „ჩაკეტილ ეკრანზე ჩვენება“ და „სხვა ფანჯრებზე ჩვენება“ ნებართვები, თუ არსებობს — წინააღმდეგ შემთხვევაში ზარი გამოჩნდება მხოლოდ განბლოკვის შემდეგ.</string>
-    <string name="autostart_lock_overlay">ასევე აუცილებლად მიეცით «სხვა ფანჯრების თავზე» ნებართვა (შეიძლება ერქვას «Draw over other apps»): პარამეტრები → აპები → ყველა აპი → KGEU ავტომაღვიძლი → სხვა ნებართვები. ეს სისტემური გამონაკლისია, რომელიც აპს ზარის ეკრანის ფონიდან გახსნის საშუალებას აძლევს — მის გარეშე სრულეკრანიანი ზარი გამოჩნდება მხოლოდ მაშინ, თუ ეკრანის გათიშვისას აპი ეკრანზე იყო.</string>
+    <string name="autostart_lock_overlay">ასევე აუცილებლად მიეცით «სხვა ფანჯრების თავზე» ნებართვა (შეიძლება ერქვას «Draw over other apps»): პარამეტრები → აპები → ყველა აპი → ავტომაღვიძლი → სხვა ნებართვები. ეს სისტემური გამონაკლისია, რომელიც აპს ზარის ეკრანის ფონიდან გახსნის საშუალებას აძლევს — მის გარეშე სრულეკრანიანი ზარი გამოჩნდება მხოლოდ მაშინ, თუ ეკრანის გათიშვისას აპი ეკრანზე იყო.</string>
 </resources>

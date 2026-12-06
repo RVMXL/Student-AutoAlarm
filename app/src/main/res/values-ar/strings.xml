@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Общее ==== -->
-    <string name="app_name">المنبّه التلقائي لجامعة قازان للطاقة</string>
+    <string name="app_name">المنبّه التلقائي</string>
     <string name="action_cancel">إلغاء</string>
     <string name="action_ok">موافق</string>
     <string name="action_save">حفظ</string>
@@ -49,8 +49,9 @@
     <!-- ==== Мастер настройки ==== -->
     <string name="setup_step_of">الخطوة %1$d من %2$d</string>
     <string name="setup_welcome_subtitle">يضبط المنبّه في تطبيق الساعة المدمج قبل الحصة الأولى — وفق الجدول الدراسي للجامعة. سنُتمّ الإعداد خلال دقيقة.</string>
-    <string name="setup_university">جامعة قازان الحكومية للطاقة (KGEU)</string>
-    <string name="setup_official_api">واجهة برمجة التطبيقات الرسمية لـ kabinet.kgeu.ru</string>
+    <string name="setup_university">المؤسسة التعليمية</string>
+    <string name="setup_choose_institution">أين تدرس؟</string>
+    <string name="setup_official_api">واجهة برمجة تطبيقات عامة رسمية</string>
     <string name="setup_who_are_you">من أنت؟</string>
     <string name="role_student">طالب</string>
     <string name="role_student_subtitle">المنبّه وفق جدول مجموعتي</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">فعّله باستخدام المفتاح أدناه</string>
     <string name="refreshing">جارٍ تحديث الجدول الدراسي…</string>
     <string name="not_loaded_title">لم يُحمَّل الجدول الدراسي بعد</string>
-    <string name="not_loaded_hint">اجلب حصصك من kabinet.kgeu.ru — وسيظهر هنا وقت الاستيقاظ</string>
+    <string name="not_loaded_hint">اجلب حصصك من الشبكة — وسيظهر هنا وقت الاستيقاظ</string>
     <string name="tomorrow_free_title">لا حصص غدًا</string>
     <string name="tomorrow_free_sub">لن يُضبط المنبّه</string>
     <string name="tomorrow_label">غدًا · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">تم تحديث الجدول الدراسي</string>
     <string name="refresh_empty_week">تم التحديث: لا حصص هذا الأسبوع</string>
     <string name="refresh_ok_count">تم تحديث الجدول الدراسي — الحصص هذا الأسبوع: %1$d</string>
-    <string name="refresh_no_connection">لا اتصال بـ kabinet.kgeu.ru — يُعرض النسخة المحفوظة مؤقتًا</string>
+    <string name="refresh_no_connection">لا اتصال بخادم الجدول — يُعرض النسخة المحفوظة مؤقتًا</string>
     <string name="refresh_network">الشبكة غير متاحة — يُعرض النسخة المحفوظة مؤقتًا</string>
     <string name="refresh_error">خطأ في التحديث: %1$s</string>
     <string name="err_unknown_cause">سبب غير معروف</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">لا تنسَ ضبط المنبّه</string>
     <string name="notif_reminder_text">غدًا، %1$s: حصة في %2$s — %3$s. لا تنسَ ضبط المنبّه.</string>
     <string name="notif_sync_title">مزامنة الجدول الدراسي</string>
-    <string name="notif_sync_text">جارٍ تحديث جدول جامعة قازان للطاقة</string>
+    <string name="notif_sync_text">جارٍ تحديث الجدول الدراسي</string>
     <string name="notif_details_room">%1$s، قاعة %2$s</string>
     <string name="notif_missed_title">فُوّت المنبّه</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">وضع «قياسي» يعيد ضبط المنبّه كل ليلة — يحتاج التطبيق إلى التشغيل في الخلفية عند الساعة 00:05.</string>
 
     <!-- ==== Настройки: о приложении ==== -->
-    <string name="about_version">المنبّه التلقائي لجامعة قازان للطاقة · v%1$s</string>
-    <string name="about_data">بيانات الجدول الدراسي: واجهة برمجة التطبيقات الرسمية لـ kabinet.kgeu.ru. التطبيق غير تابع لجامعة قازان للطاقة.</string>
+    <string name="about_version">المنبّه التلقائي · v%1$s</string>
+    <string name="about_data">بيانات الجدول الدراسي: واجهة برمجة التطبيقات العامة الرسمية للمؤسسة التعليمية. التطبيق غير تابع لأي مؤسسة تعليمية.</string>
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">المستودع على GitHub</string>
 
@@ -345,5 +346,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nالإعدادات → البطارية → تشغيل التطبيقات → المنبّه التلقائي → إدارة يدوية: فعِّل جميع المفاتيح بما فيها «السماح بالتشغيل غير المباشر»، وامنح إذن «العرض على شاشة القفل» إن وُجد.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nالإعدادات → التطبيقات → إدارة التطبيقات → المنبّه التلقائي → أذونات التشغيل التلقائي: فعِّل «السماح بالتشغيل التلقائي» و«السماح بالنوافذ المنبثقة» و«العرض على شاشة القفل».</string>
     <string name="autostart_lock_generic">أغلفة أخرى:\nفي خصائص التطبيق امنح إذني «العرض على شاشة القفل» و«العرض فوق التطبيقات الأخرى» إن وُجدا — وإلا فلن يظهر الرنين إلا بعد فتح القفل.</string>
-    <string name="autostart_lock_overlay">ومن الضروري منح إذن «العرض فوق التطبيقات الأخرى» (قد يُسمى «Draw over other apps»): الإعدادات → التطبيقات → كل التطبيقات → المنبّه التلقائي لجامعة قازان للطاقة → أذونات أخرى. هذا استثناء نظامي يتيح للتطبيق فتح شاشة الرنين من الخلفية — بدونه لن يظهر الرنين بملء الشاشة إلا إذا كان التطبيق على الشاشة لحظة إطفاء الشاشة.</string>
+    <string name="autostart_lock_overlay">ومن الضروري منح إذن «العرض فوق التطبيقات الأخرى» (قد يُسمى «Draw over other apps»): الإعدادات → التطبيقات → كل التطبيقات → المنبّه التلقائي → أذونات أخرى. هذا استثناء نظامي يتيح للتطبيق فتح شاشة الرنين من الخلفية — بدونه لن يظهر الرنين بملء الشاشة إلا إذا كان التطبيق على الشاشة لحظة إطفاء الشاشة.</string>
 </resources>

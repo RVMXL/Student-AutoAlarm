@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Общее ==== -->
-    <string name="app_name">KGEU Otomatik Alarmı</string>
+    <string name="app_name">Otomatik Alarm</string>
     <string name="action_cancel">İptal</string>
     <string name="action_ok">Tamam</string>
     <string name="action_save">Kaydet</string>
@@ -49,8 +49,9 @@
     <!-- ==== Мастер настройки ==== -->
     <string name="setup_step_of">Adım %1$d/%2$d</string>
     <string name="setup_welcome_subtitle">Üniversite ders programına göre ilk dersten önce telefonun yerleşik Saat uygulamasına alarm kurar. Bir dakikada hazır.</string>
-    <string name="setup_university">Kazan Devlet Enerji Üniversitesi (KGEU)</string>
-    <string name="setup_official_api">kabinet.kgeu.ru resmi API\'si</string>
+    <string name="setup_university">Eğitim kurumu</string>
+    <string name="setup_choose_institution">Nerede okuyorsunuz?</string>
+    <string name="setup_official_api">resmi açık API</string>
     <string name="setup_who_are_you">Sen kimsin?</string>
     <string name="role_student">Öğrenci</string>
     <string name="role_student_subtitle">Grubumun ders programına göre alarm</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Aşağıdaki düğmeyle aç</string>
     <string name="refreshing">Ders programı yenileniyor…</string>
     <string name="not_loaded_title">Ders programı henüz yüklenmedi</string>
-    <string name="not_loaded_hint">Dersleri kabinet.kgeu.ru\'dan çek — burada kalkma saati görünecek</string>
+    <string name="not_loaded_hint">Dersleri ağdan çek — burada kalkma saati görünecek</string>
     <string name="tomorrow_free_title">Yarın ders yok</string>
     <string name="tomorrow_free_sub">alarm kurulmaz</string>
     <string name="tomorrow_label">Yarın · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Ders programı güncellendi</string>
     <string name="refresh_empty_week">Güncellendi: bu hafta ders yok</string>
     <string name="refresh_ok_count">Ders programı güncellendi — haftadaki ders sayısı: %1$d</string>
-    <string name="refresh_no_connection">kabinet.kgeu.ru ile bağlantı yok — kayıtlı önbellek gösteriliyor</string>
+    <string name="refresh_no_connection">Ders programı sunucusuyla bağlantı yok — kayıtlı önbellek gösteriliyor</string>
     <string name="refresh_network">Ağ kullanılamıyor — kayıtlı önbellek gösteriliyor</string>
     <string name="refresh_error">Güncelleme hatası: %1$s</string>
     <string name="err_unknown_cause">bilinmeyen neden</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">Alarm kurmayı unutma</string>
     <string name="notif_reminder_text">Yarın, %1$s: %2$s ders — %3$s. Alarm kurmayı unutma.</string>
     <string name="notif_sync_title">Ders programı eşitleniyor</string>
-    <string name="notif_sync_text">KGEU ders programı güncelleniyor</string>
+    <string name="notif_sync_text">Ders programı güncelleniyor</string>
     <string name="notif_details_room">%1$s, derslik %2$s</string>
     <string name="notif_missed_title">Alarm kaçırıldı</string>
 
@@ -295,16 +296,16 @@
     <string name="autostart_title">Otomatik başlatma ve agresif arayüzler</string>
     <string name="autostart_desc">MIUI, HarmonyOS ve diğer arayüzler arka plan uygulamalarını sonlandırır</string>
     <string name="btn_instructions">Talimatlar</string>
-    <string name="autostart_xiaomi">Xiaomi / Redmi / POCO:\nGüvenlik → Uygulamalar → Otomatik başlatma: KGEU Otomatik Alarmı için aç; uygulamanın pil ayarlarında “kısıtlama yok” seçeneğini seç.</string>
-    <string name="autostart_huawei">Huawei / Honor:\nAyarlar → Pil → Uygulama başlatma → KGEU Otomatik Alarmı → Elle yönet: tüm anahtarları aç.</string>
+    <string name="autostart_xiaomi">Xiaomi / Redmi / POCO:\nGüvenlik → Uygulamalar → Otomatik başlatma: Otomatik Alarm için aç; uygulamanın pil ayarlarında “kısıtlama yok” seçeneğini seç.</string>
+    <string name="autostart_huawei">Huawei / Honor:\nAyarlar → Pil → Uygulama başlatma → Otomatik Alarm → Elle yönet: tüm anahtarları aç.</string>
     <string name="autostart_oppo">OPPO / Realme / OnePlus:\nAyarlar → Pil → Diğer ayarlar → Güç tüketimi optimizasyonu → uygulama için optimizasyonu yasakla; Uygulama yöneticisi → Otomatik başlatma.</string>
-    <string name="autostart_samsung">Samsung:\nAyarlar → Pil → Arka plan kısıtlamaları → Uyumayan uygulamalar → KGEU Otomatik Alarmı\'nı ekle.</string>
+    <string name="autostart_samsung">Samsung:\nAyarlar → Pil → Arka plan kısıtlamaları → Uyumayan uygulamalar → Otomatik Alarm\'nı ekle.</string>
     <string name="autostart_other">Diğer arayüzler:\nUygulamayı otomatik başlatmaya ekle ve sistem ayarlarından pil optimizasyonlarını kaldır.</string>
     <string name="autostart_standard_note">“Standart” mod her gece alarmı yeniden kurar — uygulamanın 00:05\'te arka planda başlatılması gerekiyor.</string>
 
     <!-- ==== Настройки: о приложении ==== -->
-    <string name="about_version">KGEU Otomatik Alarmı · v%1$s</string>
-    <string name="about_data">Ders programı verileri: kabinet.kgeu.ru resmi API\'si. Uygulama KGEU ile bağlantılı değildir.</string>
+    <string name="about_version">Otomatik Alarm · v%1$s</string>
+    <string name="about_data">Ders programı verileri: eğitim kurumunun resmi açık API\'si. Uygulama eğitim kurumlarıyla bağlantılı değildir.</string>
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">GitHub deposu</string>
 
@@ -345,5 +346,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nAyarlar → Pil → Uygulama başlatma → Oto-alarm → Elle yönet: «Dolaylı başlatmaya izin ver» dahil tüm anahtarları açın; varsa «Kilit ekranında göster» iznini verin.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nAyarlar → Uygulamalar → Uygulama yönetimi → Oto-alarm → Otomatik başlatma izinleri: «Otomatik başlatmaya izin ver», «Pop-up pencerelere izin ver» ve «Kilit ekranında göster» seçeneklerini açın.</string>
     <string name="autostart_lock_generic">Diğer arayüzler:\nuygulama ayarlarında «Kilit ekranında göster» ve «Diğer pencerelerin üzerinde» izinlerini verin — aksi halde zil yalnızca kilit açıldıktan sonra görünür.</string>
-    <string name="autostart_lock_overlay">Ve mutlaka «Diğer pencerelerin üzerinde» iznini verin (adı «Draw over other apps» olabilir): Ayarlar → Uygulamalar → Tüm uygulamalar → KGEU Otomatik Alarmı → Diğer izinler. Bu, uygulamanın zil ekranını arka plandan açmasına izin veren sistem istisnasıdır — olmadan tam ekran zil yalnızca ekran kapatıldığında uygulama ekrandaysa görünür.</string>
+    <string name="autostart_lock_overlay">Ve mutlaka «Diğer pencerelerin üzerinde» iznini verin (adı «Draw over other apps» olabilir): Ayarlar → Uygulamalar → Tüm uygulamalar → Otomatik Alarm → Diğer izinler. Bu, uygulamanın zil ekranını arka plandan açmasına izin veren sistem istisnasıdır — olmadan tam ekran zil yalnızca ekran kapatıldığında uygulama ekrandaysa görünür.</string>
 </resources>

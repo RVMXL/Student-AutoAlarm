@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Общее ==== -->
-    <string name="app_name">喀山动力大学自动闹钟</string>
+    <string name="app_name">自动闹钟</string>
     <string name="action_cancel">取消</string>
     <string name="action_ok">确定</string>
     <string name="action_save">保存</string>
@@ -49,8 +49,9 @@
     <!-- ==== Мастер настройки ==== -->
     <string name="setup_step_of">第 %1$d 步，共 %2$d 步</string>
     <string name="setup_welcome_subtitle">按照大学课程表，在第一节课前自动在系统时钟应用中设置闹钟。一分钟就能完成设置。</string>
-    <string name="setup_university">喀山动力大学（KGEU）</string>
-    <string name="setup_official_api">kabinet.kgeu.ru 官方 API</string>
+    <string name="setup_university">教育机构</string>
+    <string name="setup_choose_institution">您在哪儿上学？</string>
+    <string name="setup_official_api">官方公开 API</string>
     <string name="setup_who_are_you">你是谁？</string>
     <string name="role_student">学生</string>
     <string name="role_student_subtitle">按我班级的课程表设闹钟</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">用下方开关开启</string>
     <string name="refreshing">正在更新课程表…</string>
     <string name="not_loaded_title">课程表尚未加载</string>
-    <string name="not_loaded_hint">从 kabinet.kgeu.ru 拉取课程后，这里会显示起床时间</string>
+    <string name="not_loaded_hint">从网络拉取课程后，这里会显示起床时间</string>
     <string name="tomorrow_free_title">明天没有课</string>
     <string name="tomorrow_free_sub">不设置闹钟</string>
     <string name="tomorrow_label">明天 · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">课程表已更新</string>
     <string name="refresh_empty_week">已更新：本周没有课</string>
     <string name="refresh_ok_count">课程表已更新 — 本周课程：%1$d 节</string>
-    <string name="refresh_no_connection">无法连接 kabinet.kgeu.ru — 显示已保存的缓存</string>
+    <string name="refresh_no_connection">无法连接课程表服务器 — 显示已保存的缓存</string>
     <string name="refresh_network">网络不可用 — 显示已保存的缓存</string>
     <string name="refresh_error">更新出错：%1$s</string>
     <string name="err_unknown_cause">未知原因</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">别忘了设置闹钟</string>
     <string name="notif_reminder_text">明天，%1$s：%2$s 有课 — %3$s。别忘了设置闹钟。</string>
     <string name="notif_sync_title">正在同步课程表</string>
-    <string name="notif_sync_text">正在更新喀山动力大学课程表</string>
+    <string name="notif_sync_text">正在更新课程表</string>
     <string name="notif_details_room">%1$s，%2$s 教室</string>
     <string name="notif_missed_title">闹钟已错过</string>
 
@@ -295,16 +296,16 @@
     <string name="autostart_title">自启动与激进的定制系统</string>
     <string name="autostart_desc">MIUI、HarmonyOS 等定制系统会杀掉后台应用</string>
     <string name="btn_instructions">操作指南</string>
-    <string name="autostart_xiaomi">Xiaomi / Redmi / POCO：\n安全中心 → 应用管理 → 自启动：开启“喀山动力大学自动闹钟”；在应用的省电策略中选择“无限制”。</string>
-    <string name="autostart_huawei">Huawei / 荣耀：\n设置 → 电池 → 应用启动管理 → “喀山动力大学自动闹钟” → 手动管理：打开全部开关。</string>
+    <string name="autostart_xiaomi">Xiaomi / Redmi / POCO：\n安全中心 → 应用管理 → 自启动：开启“自动闹钟”；在应用的省电策略中选择“无限制”。</string>
+    <string name="autostart_huawei">Huawei / 荣耀：\n设置 → 电池 → 应用启动管理 → “自动闹钟” → 手动管理：打开全部开关。</string>
     <string name="autostart_oppo">OPPO / Realme / OnePlus：\n设置 → 电池 → 更多设置 → 耗电优化 → 禁止优化本应用；应用管理器 → 自启动。</string>
-    <string name="autostart_samsung">Samsung：\n设置 → 电池 → 后台使用限制 → 未休眠的应用 → 添加“喀山动力大学自动闹钟”。</string>
+    <string name="autostart_samsung">Samsung：\n设置 → 电池 → 后台使用限制 → 未休眠的应用 → 添加“自动闹钟”。</string>
     <string name="autostart_other">其他定制系统：\n在系统设置中把应用加入自启动，并取消它的电池优化。</string>
     <string name="autostart_standard_note">“标准”模式每晚都会重设闹钟 — 应用需要在 00:05 于后台启动。</string>
 
     <!-- ==== Настройки: о приложении ==== -->
-    <string name="about_version">喀山动力大学自动闹钟 · v%1$s</string>
-    <string name="about_data">课程表数据：kabinet.kgeu.ru 官方 API。本应用与喀山动力大学无隶属关系。</string>
+    <string name="about_version">自动闹钟 · v%1$s</string>
+    <string name="about_data">课程表数据：教育机构的官方公开 API。本应用与任何教育机构无隶属关系。</string>
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">GitHub 仓库</string>
 
@@ -349,5 +350,5 @@
 设置 → 应用 → 应用管理 → 自动闹钟 → 允许自动启动：开启「允许自动启动」「允许悬浮窗」和「锁屏显示」。</string>
     <string name="autostart_lock_generic">其他系统：
 在应用信息中开启「锁屏显示」和「显示在其他应用上层」权限（如有）— 否则响铃只会在解锁后出现。</string>
-    <string name="autostart_lock_overlay">并且务必开启“显示在其他应用上层”（可能叫“悬浮窗”）：设置 → 应用 → 全部应用 → 喀山动力大学自动闹钟 → 其他权限。这是系统级例外，允许应用从后台打开响铃界面——没有它，全屏响铃只会在关闭屏幕时应用还在屏幕上的情况下出现。</string>
+    <string name="autostart_lock_overlay">并且务必开启“显示在其他应用上层”（可能叫“悬浮窗”）：设置 → 应用 → 全部应用 → 自动闹钟 → 其他权限。这是系统级例外，允许应用从后台打开响铃界面——没有它，全屏响铃只会在关闭屏幕时应用还在屏幕上的情况下出现。</string>
 </resources>

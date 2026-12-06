@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Общее ==== -->
-    <string name="app_name">Автобудильник КГЭУ</string>
+    <string name="app_name">Автобудильник</string>
     <string name="action_cancel">Пăрахăçла</string>
     <string name="action_ok">ОК</string>
     <string name="action_save">Сыхла</string>
@@ -49,8 +49,9 @@
     <!-- ==== Мастер настройки ==== -->
     <string name="setup_step_of">Утăм %1$d / %2$d</string>
     <string name="setup_welcome_subtitle">Пӗрремӗш пара умӗнче будильник сток сехетсене лартать — университет расписаниӗ тӑрӑх. Пӗр минутра йӗркелетпӗр.</string>
-    <string name="setup_university">Казан патшалӑх энергетика университетӗ (КГЭУ)</string>
-    <string name="setup_official_api">официаллӑ API kabinet.kgeu.ru</string>
+    <string name="setup_university">Вӗренӳ учрежденийӗ</string>
+    <string name="setup_choose_institution">Мӑнта вӗренетӗр?</string>
+    <string name="setup_official_api">официаллӑ уçă API</string>
     <string name="setup_who_are_you">Эсир кам?</string>
     <string name="role_student">Студент</string>
     <string name="role_student_subtitle">Будильник ман группӑм расписаниипе</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Аялти тумблерпа хушӑр</string>
     <string name="refreshing">Расписаниене çĕнетпӗр…</string>
     <string name="not_loaded_title">Расписание тиехçе мар</string>
-    <string name="not_loaded_hint">kabinet.kgeu.ru парасене тиесле — кунта вӑранса тӑмалли вӑхӑтсем курӑнаççӗ</string>
+    <string name="not_loaded_hint">Парасене çĕленчен тиесле — кунта вӑранса тӑмалли вӑхӑт курӑнать</string>
     <string name="tomorrow_free_title">Ыран парасем çук</string>
     <string name="tomorrow_free_sub">будильник лартӑнмасть</string>
     <string name="tomorrow_label">Ыран · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Расписание çĕнетнӗ</string>
     <string name="refresh_empty_week">Çĕнетнӗ: ку эрнере парасем çук</string>
     <string name="refresh_ok_count">Расписание çĕнетнӗ — эрнере пара: %1$d</string>
-    <string name="refresh_no_connection">kabinet.kgeu.ru патне çитеймерӗм — сыхланнӑ копие кӑтартатӑп</string>
+    <string name="refresh_no_connection">Расписание серверне çитеймерӗм — сыхланнӑ копие кӑтартатӑп</string>
     <string name="refresh_network">Сеть çук — сыхланнӑ копие кӑтартатӑп</string>
     <string name="refresh_error">Çĕнетӳ йӑнӑшӗ: %1$s</string>
     <string name="err_unknown_cause">паллӑ мар сӑлтав</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">Будильник лартма ан ман</string>
     <string name="notif_reminder_text">Ыран, %1$s: пара %2$s çинче — %3$s. Будильник лартма ан ман.</string>
     <string name="notif_sync_title">Расписание синхронизацийӗ</string>
-    <string name="notif_sync_text">КГЭУ расписаниене çĕнетпӗр</string>
+    <string name="notif_sync_text">Расписаниене çĕнетпӗр</string>
     <string name="notif_details_room">%1$s, ауд. %2$s</string>
     <string name="notif_missed_title">Будильник каҫӑннӑ</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">„Стандарт“ режим будильникне кашни каҫ куçарать — программӑна 00:05 вӑхӑтра фонта пуҫланма кирлӗ.</string>
 
     <!-- ==== Настройки: о приложении ==== -->
-    <string name="about_version">Автобудильник КГЭУ · v%1$s</string>
-    <string name="about_data">Расписание даннӑйӗсем: официаллӑ API kabinet.kgeu.ru. Программа КГЭУпа çыхӑнман.</string>
+    <string name="about_version">Автобудильник · v%1$s</string>
+    <string name="about_data">Расписание даннӑйӗсем: вӗренӳ учрежденийӗн официаллӑ уçă API. Программа вӗренӳ учрежденийӗсемпе çыхӑнман.</string>
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">GitHub çинчи репозитори</string>
 
@@ -345,5 +346,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nПуçламаш → Батаре → Усă курăмсене янтăру → Авто-будильник → Алла тытса пыни: пур тĕпписене те, «Василевле янтăрама ирĕк пани» те, уçăр; пулсан «Блокировка экранĕ çинче кăтартни» ирĕкне парăр.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nПуçламаш → Усă курăмсем → Усă курăмсене тытса пыни → Авто-будильник → Автоянтăру ирĕксем: «Автоянтăрама ирĕк пани», «Popup чӳречесене ирĕк пани» тата «Блокировка экранĕ çинче кăтартни» уçăр.</string>
     <string name="autostart_lock_generic">Урăх сӳтсем:\nусă курăм палăрăмĕсенче «Блокировка экранĕ çинче кăтартни» тата «Урăх чӳречесем çинче» ирĕксем пулсан парăр — ула пулсан сас кулăç уçăнсенче çеç курăнать.</string>
-    <string name="autostart_lock_overlay">Тата çаплах «Урăх чӳречесем çинче» ирĕке парăр: Каларăмсем → Усă курăмсем → Автобудильник КГЭУ → Урăх ирĕксем. Ку системăн ирĕкĕ — унсăр тулли экранлă сас экрана чарнă чух усă курăм экранта пулсан кăна курăнать.</string>
+    <string name="autostart_lock_overlay">Тата çаплах «Урăх чӳречесем çинче» ирĕке парăр: Каларăмсем → Усă курăмсем → Автобудильник → Урăх ирĕксем. Ку системăн ирĕкĕ — унсăр тулли экранлă сас экрана чарнă чух усă курăм экранта пулсан кăна курăнать.</string>
 </resources>

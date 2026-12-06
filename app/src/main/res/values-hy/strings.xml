@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Ընդհանուր ==== -->
-    <string name="app_name">KGEU Ավտոզարթուցիչ</string>
+    <string name="app_name">Ավտոզարթուցիչ</string>
     <string name="action_cancel">Չեղարկել</string>
     <string name="action_ok">Լավ</string>
     <string name="action_save">Պահպանել</string>
@@ -49,8 +49,9 @@
     <!-- ==== Կարգավորման վարպետ ==== -->
     <string name="setup_step_of">Քայլ %1$d / %2$d</string>
     <string name="setup_welcome_subtitle">Համալսարանի դասացուցակով զարթուցիչ է դնում հեռախոսի ժամացույցում՝ առաջին դասից առաջ: Կարգավորումը կտևի րոպե:</string>
-    <string name="setup_university">Կազանի պետական էներգետիկական համալսարան (KGEU)</string>
-    <string name="setup_official_api">kabinet.kgeu.ru պաշտոնական API</string>
+    <string name="setup_university">Ուսումնական հաստատություն</string>
+    <string name="setup_choose_institution">Որտեղ եք սովորում:</string>
+    <string name="setup_official_api">պաշտոնական բաց API</string>
     <string name="setup_who_are_you">Ո՞վ եք դուք:</string>
     <string name="role_student">Ուսանող</string>
     <string name="role_student_subtitle">Զարթուցիչ իմ խմբի դասացուցակով</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Միացրեք ներքևի անջատիչով</string>
     <string name="refreshing">Թարմացվում է դասացուցակը…</string>
     <string name="not_loaded_title">Դասացուցակը դեռ բեռնված չէ</string>
-    <string name="not_loaded_hint">Քաշեք դասերը kabinet.kgeu.ru-ից — այստեղ կհայտնվի արթնացման ժամանակը</string>
+    <string name="not_loaded_hint">Քաշեք դասերը ցանցից — այստեղ կհայտնվի արթնացման ժամանակը</string>
     <string name="tomorrow_free_title">Վաղը դաս չկա</string>
     <string name="tomorrow_free_sub">զարթուցիչ չի դրվում</string>
     <string name="tomorrow_label">Վաղը · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Դասացուցակը թարմացված է</string>
     <string name="refresh_empty_week">Թարմացված է. այս շաբաթ դաս չկա</string>
     <string name="refresh_ok_count">Դասացուցակը թարմացված է — դասեր այս շաբաթ. %1$d</string>
-    <string name="refresh_no_connection">kabinet.kgeu.ru-ի հետ կապ չկա — ցուցադրվում է պահված քեշը</string>
+    <string name="refresh_no_connection">Դասացուցակի սերվերի հետ կապ չկա — ցուցադրվում է պահված քեշը</string>
     <string name="refresh_network">Ցանցը հասանելի չէ — ցուցադրվում է պահված քեշը</string>
     <string name="refresh_error">Թարմացման սխալ. %1$s</string>
     <string name="err_unknown_cause">անհայտ պատճառ</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">Մի մոռացեք զարթուցիչ դնել</string>
     <string name="notif_reminder_text">Վաղը, %1$s. դասը ժամը %2$s — %3$s: Մի մոռացեք զարթուցիչ դնել:</string>
     <string name="notif_sync_title">Դասացուցակի համաժամեցում</string>
-    <string name="notif_sync_text">Թարմացվում է KGEU-ի դասացուցակը</string>
+    <string name="notif_sync_text">Թարմացվում է դասացուցակը</string>
     <string name="notif_details_room">%1$s, սենյակ %2$s</string>
     <string name="notif_missed_title">Զարթուցիչը բաց թողնված է</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">«Ստանդարտ» ռեժիմը ամեն գիշեր վերադնում է զարթուցիչը — հավելվածին անհրաժեշտ է աշխատել ֆոնում 00:05-ին:</string>
 
     <!-- ==== Կարգավորումներ. հավելվածի մասին ==== -->
-    <string name="about_version">KGEU Ավտոզարթուցիչ · v%1$s</string>
-    <string name="about_data">Դասացուցակի տվյալներ. kabinet.kgeu.ru պաշտոնական API: Հավելվածը կապված չէ KGEU-ի հետ:</string>
+    <string name="about_version">Ավտոզարթուցիչ · v%1$s</string>
+    <string name="about_data">Դասացուցակի տվյալներ. ուսումնական հաստատության պաշտոնական բաց API: Հավելվածը կապված չէ ուսումնական հաստատությունների հետ:</string>
     <!-- 0.11.0, SET-16: հեղինակային իրավունքը ռեսուրսներից (բոլոր լեզուներով նույնը՝ բրենդ/լիցենզիա) -->
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">GitHub ռեպոզիտորիա</string>
@@ -346,5 +347,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nԿարգավորումներ → Մարտկոց → Հավելվածների գործարկում → Ավտոզարթուցիչ → Կառավարել ձեռքով. միացրեք բոլոր անջատիչները, այդ թվում՝ «Թույլատրել անուղղակի գործարկումը», և տվեք «Ցուցադրել կողպված էկրանին» թույլտվությունը, եթե կա:</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nԿարգավորումներ → Հավելվածներ → Հավելվածների կառավարում → Ավտոզարթուցիչ → Ինքնագործարկման թույլտվություններ. միացրեք «Թույլատրել ինքնագործարկումը», «Թույլատրել թռուցիկ պատուհանները» և «Ցուցադրել կողպված էկրանին»:</string>
     <string name="autostart_lock_generic">Այլ պատյաններ.\nհավելվածի հատկություններում տվեք «Ցուցադրել կողպված էկրանին» և «Այլ պատուհանների վրա» թույլտվությունները, եթե կան — այլապես զանգը կհայտնվի միայն բացելուց հետո:</string>
-    <string name="autostart_lock_overlay">Եվ անպայման տվեք «Այլ պատուհանների վրա» թույլտվությունը (կարող է կոչվել «Draw over other apps»): Կարգավորումներ → Հավելվածներ → Բոլոր հավելվածները → KGEU Ավտոզարթուցիչ → Այլ թույլտվություններ: Սա համակարգային բացառություն է, որը հավելվածին թույլ է տալիս զանգի էկրանը բացել ֆոնից — առանց դրա ամբողջ էկրանով զանգը հայտնվում է միայն եթե էկրանն անջատելիս հավելվածը էկրանին էր:</string>
+    <string name="autostart_lock_overlay">Եվ անպայման տվեք «Այլ պատուհանների վրա» թույլտվությունը (կարող է կոչվել «Draw over other apps»): Կարգավորումներ → Հավելվածներ → Բոլոր հավելվածները → Ավտոզարթուցիչ → Այլ թույլտվություններ: Սա համակարգային բացառություն է, որը հավելվածին թույլ է տալիս զանգի էկրանը բացել ֆոնից — առանց դրա ամբողջ էկրանով զանգը հայտնվում է միայն եթե էկրանն անջատելիս հավելվածը էկրանին էր:</string>
 </resources>

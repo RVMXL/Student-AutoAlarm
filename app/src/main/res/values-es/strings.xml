@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== General ==== -->
-    <string name="app_name">Autoalarma KGEU</string>
+    <string name="app_name">Autoalarma</string>
     <string name="action_cancel">Cancelar</string>
     <string name="action_ok">Aceptar</string>
     <string name="action_save">Guardar</string>
@@ -49,8 +49,9 @@
     <!-- ==== Asistente de configuración ==== -->
     <string name="setup_step_of">Paso %1$d de %2$d</string>
     <string name="setup_welcome_subtitle">Pone una alarma en la app de reloj del teléfono antes de tu primera clase, según el horario de la universidad. La configuración toma un minuto.</string>
-    <string name="setup_university">Universidad Estatal de Energía de Kazán (KGEU)</string>
-    <string name="setup_official_api">API oficial de kabinet.kgeu.ru</string>
+    <string name="setup_university">Institución educativa</string>
+    <string name="setup_choose_institution">¿Dónde estudias?</string>
+    <string name="setup_official_api">API pública oficial</string>
     <string name="setup_who_are_you">¿Quién eres?</string>
     <string name="role_student">Estudiante</string>
     <string name="role_student_subtitle">Alarma según el horario de mi grupo</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Actívala con el interruptor de abajo</string>
     <string name="refreshing">Actualizando el horario…</string>
     <string name="not_loaded_title">El horario aún no se ha cargado</string>
-    <string name="not_loaded_hint">Descarga tus clases desde kabinet.kgeu.ru — aquí aparecerá la hora para levantarte</string>
+    <string name="not_loaded_hint">Descarga tus clases desde la red — aquí aparecerá la hora para levantarte</string>
     <string name="tomorrow_free_title">Mañana no hay clases</string>
     <string name="tomorrow_free_sub">no se programará alarma</string>
     <string name="tomorrow_label">Mañana · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Horario actualizado</string>
     <string name="refresh_empty_week">Actualizado: no hay clases esta semana</string>
     <string name="refresh_ok_count">Horario actualizado — clases esta semana: %1$d</string>
-    <string name="refresh_no_connection">Sin conexión con kabinet.kgeu.ru — se muestra la caché guardada</string>
+    <string name="refresh_no_connection">Sin conexión con el servidor de horarios — se muestra la caché guardada</string>
     <string name="refresh_network">Red no disponible — se muestra la caché guardada</string>
     <string name="refresh_error">Error al actualizar: %1$s</string>
     <string name="err_unknown_cause">motivo desconocido</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">No olvides programar la alarma</string>
     <string name="notif_reminder_text">Mañana, %1$s: clase a las %2$s — %3$s. No olvides programar la alarma.</string>
     <string name="notif_sync_title">Sincronización del horario</string>
-    <string name="notif_sync_text">Actualizando el horario de KGEU</string>
+    <string name="notif_sync_text">Actualizando el horario</string>
     <string name="notif_details_room">%1$s, aula %2$s</string>
     <string name="notif_missed_title">Alarma perdida</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">El modo \"Estándar\" reprograma la alarma cada noche — la app necesita ejecutarse en segundo plano a las 00:05.</string>
 
     <!-- ==== Ajustes: acerca de ==== -->
-    <string name="about_version">Autoalarma KGEU · v%1$s</string>
-    <string name="about_data">Datos del horario: API oficial de kabinet.kgeu.ru. La app no está afiliada a KGEU.</string>
+    <string name="about_version">Autoalarma · v%1$s</string>
+    <string name="about_data">Datos del horario: API pública oficial de la institución educativa. La app no está afiliada a instituciones educativas.</string>
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">Repositorio en GitHub</string>
 
@@ -345,5 +346,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nAjustes → Batería → Inicio de aplicaciones → Auto-alarma → Gestionar manualmente: activa todos los interruptores, incluido «Permitir inicio indirecto», y concede «Mostrar en la pantalla de bloqueo» si existe.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nAjustes → Aplicaciones → Gestión de aplicaciones → Auto-alarma → Permisos de inicio automático: activa «Permitir inicio automático», «Permitir ventanas emergentes» y «Mostrar en la pantalla de bloqueo».</string>
     <string name="autostart_lock_generic">Otras capas:\nen las propiedades de la app activa los permisos «Mostrar en la pantalla de bloqueo» y «Aparecer encima», si existen — de lo contrario la alarma aparecerá solo tras desbloquear.</string>
-    <string name="autostart_lock_overlay">Y activa también «Aparecer encima» (puede llamarse «Mostrar sobre otras apps»): Ajustes → Aplicaciones → Todas las aplicaciones → Autoalarma KGEU → Otros permisos. Es la excepción del sistema que permite a la app abrir la pantalla de alarma desde el fondo — sin ella la alarma a pantalla completa solo aparece si la app estaba en pantalla al apagar la pantalla.</string>
+    <string name="autostart_lock_overlay">Y activa también «Aparecer encima» (puede llamarse «Mostrar sobre otras apps»): Ajustes → Aplicaciones → Todas las aplicaciones → Autoalarma → Otros permisos. Es la excepción del sistema que permite a la app abrir la pantalla de alarma desde el fondo — sin ella la alarma a pantalla completa solo aparece si la app estaba en pantalla al apagar la pantalla.</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Общее ==== -->
-    <string name="app_name">Auto-réveil KGEU</string>
+    <string name="app_name">Auto-réveil</string>
     <string name="action_cancel">Annuler</string>
     <string name="action_ok">OK</string>
     <string name="action_save">Enregistrer</string>
@@ -49,8 +49,9 @@
     <!-- ==== Мастер настройки ==== -->
     <string name="setup_step_of">Étape %1$d sur %2$d</string>
     <string name="setup_welcome_subtitle">Il programme le réveil dans l\'horloge du téléphone avant le premier cours — selon l\'emploi du temps de l\'université. On configure tout en une minute.</string>
-    <string name="setup_university">Université d\'État d\'énergie de Kazan (KGEU)</string>
-    <string name="setup_official_api">API officielle de kabinet.kgeu.ru</string>
+    <string name="setup_university">Établissement d\'enseignement</string>
+    <string name="setup_choose_institution">Où étudiez-vous ?</string>
+    <string name="setup_official_api">API publique officielle</string>
     <string name="setup_who_are_you">Qui es-tu ?</string>
     <string name="role_student">Étudiant</string>
     <string name="role_student_subtitle">Le réveil selon l\'emploi du temps de mon groupe</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Active-le avec l\'interrupteur ci-dessous</string>
     <string name="refreshing">Actualisation de l\'emploi du temps…</string>
     <string name="not_loaded_title">L\'emploi du temps n\'est pas encore chargé</string>
-    <string name="not_loaded_hint">Importe tes cours depuis kabinet.kgeu.ru — l\'heure du lever apparaîtra ici</string>
+    <string name="not_loaded_hint">Importe tes cours depuis le réseau — l\'heure du lever apparaîtra ici</string>
     <string name="tomorrow_free_title">Pas de cours demain</string>
     <string name="tomorrow_free_sub">pas de réveil programmé</string>
     <string name="tomorrow_label">Demain · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Emploi du temps actualisé</string>
     <string name="refresh_empty_week">Actualisé : aucun cours cette semaine</string>
     <string name="refresh_ok_count">Emploi du temps actualisé — cours cette semaine : %1$d</string>
-    <string name="refresh_no_connection">Pas de connexion à kabinet.kgeu.ru — affichage du cache enregistré</string>
+    <string name="refresh_no_connection">Pas de connexion au serveur d\'emploi du temps — affichage du cache enregistré</string>
     <string name="refresh_network">Réseau indisponible — affichage du cache enregistré</string>
     <string name="refresh_error">Erreur d\'actualisation : %1$s</string>
     <string name="err_unknown_cause">cause inconnue</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">N\'oublie pas de programmer le réveil</string>
     <string name="notif_reminder_text">Demain, %1$s : cours à %2$s — %3$s. N\'oublie pas de programmer le réveil.</string>
     <string name="notif_sync_title">Synchronisation de l\'emploi du temps</string>
-    <string name="notif_sync_text">Actualisation de l\'emploi du temps KGEU</string>
+    <string name="notif_sync_text">Actualisation de l\'emploi du temps</string>
     <string name="notif_details_room">%1$s, salle %2$s</string>
     <string name="notif_missed_title">Réveil manqué</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">Le mode « Standard » reprogramme le réveil chaque nuit — l\'appli doit pouvoir se lancer en arrière-plan à 00:05.</string>
 
     <!-- ==== Настройки: о приложении ==== -->
-    <string name="about_version">Auto-réveil KGEU · v%1$s</string>
-    <string name="about_data">Données d\'emploi du temps : API officielle de kabinet.kgeu.ru. L\'appli n\'est pas affiliée au KGEU.</string>
+    <string name="about_version">Auto-réveil · v%1$s</string>
+    <string name="about_data">Données d\'emploi du temps : API publique officielle de l\'établissement. L\'appli n\'est pas affiliée aux établissements d\'enseignement.</string>
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">Dépôt GitHub</string>
 
@@ -345,5 +346,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor :\nParamètres → Batterie → Lancement des applis → Auto-réveil → Gérer manuellement : activez tous les interrupteurs, y compris « Autoriser le lancement indirect », et accordez « Afficher sur l\'écran de verrouillage » si présent.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nParamètres → Applications → Gestion des applications → Auto-réveil → Autorisations de lancement automatique : activez « Autoriser le lancement automatique », « Autoriser les fenêtres contextuelles » et « Afficher sur l\'écran de verrouillage ».</string>
     <string name="autostart_lock_generic">Autres surcouches :\ndans les propriétés de l\'appli, activez « Afficher sur l\'écran de verrouillage » et « Par-dessus les autres fenêtres », si disponibles — sinon la sonnerie n\'apparaît qu\'après déverrouillage.</string>
-    <string name="autostart_lock_overlay">Et activez impérativement « Par-dessus les autres fenêtres » (peut s\'appeler « Draw over other apps ») : Paramètres → Applis → Toutes les applis → Auto-réveil KGEU → Autres autorisations. C\'est l\'exception système qui permet à l\'appli d\'ouvrir l\'écran de sonnerie depuis l\'arrière-plan — sans elle, la sonnerie plein écran n\'apparaît que si l\'appli était à l\'écran lors de l\'extinction de l\'écran.</string>
+    <string name="autostart_lock_overlay">Et activez impérativement « Par-dessus les autres fenêtres » (peut s\'appeler « Draw over other apps ») : Paramètres → Applis → Toutes les applis → Auto-réveil → Autres autorisations. C\'est l\'exception système qui permet à l\'appli d\'ouvrir l\'écran de sonnerie depuis l\'arrière-plan — sans elle, la sonnerie plein écran n\'apparaît que si l\'appli était à l\'écran lors de l\'extinction de l\'écran.</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ==== Umumy ==== -->
-    <string name="app_name">KGEU awtomatik ýatgyjy</string>
+    <string name="app_name">Awtomatik ýatgyjy</string>
     <string name="action_cancel">Ýatyr</string>
     <string name="action_ok">OK</string>
     <string name="action_save">Sakla</string>
@@ -49,8 +49,9 @@
     <!-- ==== Sazlama uskunasy ==== -->
     <string name="setup_step_of">Ädim %1$d / %2$d</string>
     <string name="setup_welcome_subtitle">Uniwersitetiň sapak çeredecesine görä, birinji sapakdan öň deslapky sagada ýatgyjy goýýar. Bir minutda sazlaýarys.</string>
-    <string name="setup_university">Kazan döwlet energetika uniwersiteti (KGEU)</string>
-    <string name="setup_official_api">kabinet.kgeu.ru-nyň resmi API-sy</string>
+    <string name="setup_university">Okuw edarasy</string>
+    <string name="setup_choose_institution">Haýda okapýarsyňyz?</string>
+    <string name="setup_official_api">resmi açyk API</string>
     <string name="setup_who_are_you">Sen kim?</string>
     <string name="role_student">Talyp</string>
     <string name="role_student_subtitle">Toparymyň sapak çeredecesine görä ýatgyjy</string>
@@ -82,7 +83,7 @@
     <string name="alarm_off_subtitle">Aşakdaky düwme bilen ýak</string>
     <string name="refreshing">Sabak çeredecesi täzelenýär…</string>
     <string name="not_loaded_title">Sabak çeredecesi entek ýüklenmedi</string>
-    <string name="not_loaded_hint">kabinet.kgeu.ru saýtyndan sapaklary çek — bu ýerde oýanmak wagty göruner</string>
+    <string name="not_loaded_hint">Sapaklary çakdan çek — bu ýerde oýanmak wagty görüner</string>
     <string name="tomorrow_free_title">Ertir sapak ýok</string>
     <string name="tomorrow_free_sub">ýatgyjy goýulmaýar</string>
     <string name="tomorrow_label">Ertir · %1$s</string>
@@ -130,7 +131,7 @@
     <string name="msg_refreshed">Sabak çeredecesi täzelendi</string>
     <string name="refresh_empty_week">Täzelendi: şu hepdede sapak ýok</string>
     <string name="refresh_ok_count">Sabak çeredecesi täzelendi — hepdädeki sapaklar: %1$d</string>
-    <string name="refresh_no_connection">kabinet.kgeu.ru bilen baglanyşyk ýok — saklanan nusgasy görkezilýär</string>
+    <string name="refresh_no_connection">Çeredece serweri bilen baglanyşyk ýok — saklanan nusgasy görkezilýär</string>
     <string name="refresh_network">Tor elýeterli däl — saklanan nusgasy görkezilýär</string>
     <string name="refresh_error">Täzeleme ýalňyşlygy: %1$s</string>
     <string name="err_unknown_cause">näbelli sebäp</string>
@@ -158,7 +159,7 @@
     <string name="notif_reminder_title">Ýatgyjyny goýmagy unutma</string>
     <string name="notif_reminder_text">Ertir, %1$s: sapak %2$s — %3$s. Ýatgyjyny goýmagy unutma.</string>
     <string name="notif_sync_title">Sabak çeredecesini utgaşdyrmak</string>
-    <string name="notif_sync_text">KGEU sabak çeredecesini täzleýäris</string>
+    <string name="notif_sync_text">Sabak çeredecesi täzelenýär</string>
     <string name="notif_details_room">%1$s, aud. %2$s</string>
     <string name="notif_missed_title">Ýatgyjy ýitirildi</string>
 
@@ -303,8 +304,8 @@
     <string name="autostart_standard_note">«Standart» rejimi her gije ýatgyjyny täzeden goýýar — programmanyň 00:05-de fonda başlamagy zerur.</string>
 
     <!-- ==== Sazlamalar: programma barada ==== -->
-    <string name="about_version">KGEU awtomatik ýatgyjy · v%1$s</string>
-    <string name="about_data">Sabak çeredecesi maglumatlary: kabinet.kgeu.ru-nyň resmi API-sy. Programmanyň KGEU bilen resmi gatnaşygy ýok.</string>
+    <string name="about_version">Awtomatik ýatgyjy · v%1$s</string>
+    <string name="about_data">Sabak çeredecesi maglumatlary: okuw edarasynyň resmi açyk API-sy. Programmanyň okuw edaralary bilen resmi gatnaşygy ýok.</string>
     <string name="copyright_line">© 2026 RVMXL · Apache License 2.0</string>
     <string name="btn_github">GitHub repozitoriýasy</string>
 
@@ -345,5 +346,5 @@
     <string name="autostart_lock_huawei">Huawei / Honor:\nSazlamalar → Batareýa → Programmalary goýbermek → Awtomatik ýatgyjy → El bilen dolandyrmak: «Waskanlaýyn goýbermäge rugsat» hem-de beýleki düwmeleri ýakyň; bar bolsa «Gulplanan ekranda görkezmek» rugsadyny beriň.</string>
     <string name="autostart_lock_oppo">OPPO / Realme / OnePlus (ColorOS):\nSazlamalar → Programmalar → Programmalary dolandyrmak → Awtomatik ýatgyjy → Awtobashlamaga rugsatlar: «Awtobashlamaga rugsat», «Popup penjirelere rugsat» we «Gulplanan ekranda görkezmek» ýakyň.</string>
     <string name="autostart_lock_generic">Beýleki gabyklarda:\nprogramma häsiýetlerinde «Gulplanan ekranda görkezmek» we «Beýleki penjireleriň üstünde» rugsatlaryny beriň — bolmasa zyl diňe gulpy açlandan soň görünär.</string>
-    <string name="autostart_lock_overlay">We hökman «Beýleki penjireleriň üstünde» rugsadyny beriň (adysy «Draw over other apps» bolup biler): Sazlamalar → Programmalar → Ählisi → KGEU awtomatik ýatgyjy → Beýleki rugsatlar. Bu programmanyň zyl ekrany fonstan açmagyna rugsat berýän ulgam muhorsemesi — bolmasa doly ekranly zyl ekrany öçürende programma ekranda bolsa çak görünär.</string>
+    <string name="autostart_lock_overlay">We hökman «Beýleki penjireleriň üstünde» rugsadyny beriň (adysy «Draw over other apps» bolup biler): Sazlamalar → Programmalar → Ählisi → Awtomatik ýatgyjy → Beýleki rugsatlar. Bu programmanyň zyl ekrany fonstan açmagyna rugsat berýän ulgam muhorsemesi — bolmasa doly ekranly zyl ekrany öçürende programma ekranda bolsa çak görünär.</string>
 </resources>
