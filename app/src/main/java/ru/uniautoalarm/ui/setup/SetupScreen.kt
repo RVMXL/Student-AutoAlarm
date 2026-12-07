@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -76,6 +77,7 @@ import ru.uniautoalarm.data.model.TargetType
 import ru.uniautoalarm.data.remote.UniGroup
 import ru.uniautoalarm.data.remote.UniTeacher
 import ru.uniautoalarm.ui.common.LanguagePicker
+import ru.uniautoalarm.ui.common.LazyListScrollbar
 import ru.uniautoalarm.ui.common.LocalAppContainer
 import ru.uniautoalarm.ui.common.exampleWakeTime
 import ru.uniautoalarm.ui.common.formatOffset
@@ -609,36 +611,45 @@ private fun GroupResults(
         EmptyHint(stringResource(R.string.setup_nothing_found), modifier)
         return
     }
-    LazyColumn(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        items(shown, key = { it.id }) { group ->
-            Card(
-                onClick = { onPick(group) },
-                shape = RoundedCornerShape(16.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 12.dp)
+    // 0.26.1: ползунок справа — единообразно со списком языков (список длинный,
+    // без ползунка неочевидно, что можно листать)
+    val listState = rememberLazyListState()
+    Box(modifier) {
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(shown, key = { it.id }) { group ->
+                Card(
+                    onClick = { onPick(group) },
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(group.name, style = MaterialTheme.typography.titleMedium)
-                    val subtitle = listOfNotNull(
-                        group.facul?.takeIf { it.isNotBlank() },
-                        group.kurs?.let { stringResource(R.string.setup_course, it) }
-                    ).joinToString(" · ")
-                    if (subtitle.isNotEmpty()) {
-                        Text(
-                            subtitle,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                    ) {
+                        Text(group.name, style = MaterialTheme.typography.titleMedium)
+                        val subtitle = listOfNotNull(
+                            group.facul?.takeIf { it.isNotBlank() },
+                            group.kurs?.let { stringResource(R.string.setup_course, it) }
+                        ).joinToString(" · ")
+                        if (subtitle.isNotEmpty()) {
+                            Text(
+                                subtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 }
             }
         }
+        LazyListScrollbar(
+            state = listState,
+            modifier = Modifier.align(Alignment.CenterEnd)
+        )
     }
 }
 
@@ -653,33 +664,41 @@ private fun TeacherResults(
         EmptyHint(stringResource(R.string.setup_nothing_found), modifier)
         return
     }
-    LazyColumn(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        items(shown, key = { it.id }) { teacher ->
-            Card(
-                onClick = { onPick(teacher) },
-                shape = RoundedCornerShape(16.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 12.dp)
+    // 0.26.1: ползунок справа — единообразно со списком языков
+    val listState = rememberLazyListState()
+    Box(modifier) {
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(shown, key = { it.id }) { teacher ->
+                Card(
+                    onClick = { onPick(teacher) },
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(teacher.name, style = MaterialTheme.typography.titleMedium)
-                    val kaf = teacher.kaf?.takeIf { it.isNotBlank() }
-                    if (kaf != null) {
-                        Text(
-                            kaf,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 12.dp)
+                    ) {
+                        Text(teacher.name, style = MaterialTheme.typography.titleMedium)
+                        val kaf = teacher.kaf?.takeIf { it.isNotBlank() }
+                        if (kaf != null) {
+                            Text(
+                                kaf,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 }
             }
         }
+        LazyListScrollbar(
+            state = listState,
+            modifier = Modifier.align(Alignment.CenterEnd)
+        )
     }
 }
 

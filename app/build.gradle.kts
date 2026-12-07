@@ -22,9 +22,9 @@ android {
         applicationId = "ru.uniautoalarm"
         minSdk = 26
         targetSdk = 35
-        // Версионирование: versionCode = major*10000 + minor*100 + patch (0.26.0 -> 2600)
-        versionCode = 2600
-        versionName = "0.26.0"
+        // Версионирование: versionCode = major*10000 + minor*100 + patch (0.26.1 -> 2601)
+        versionCode = 2601
+        versionName = "0.26.1"
     }
 
     buildTypes {

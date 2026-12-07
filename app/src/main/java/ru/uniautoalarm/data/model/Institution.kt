@@ -38,55 +38,74 @@ object Institutions {
     /** Заведение по умолчанию (фолбэк, когда заведение ещё не выбрано). */
     const val DEFAULT_ID = "kgeu"
 
+    /**
+     * Резолвер зоны с защитой от неизвестных идентификаторов (0.26.1): не всякое
+     * «очевидное» имя существует в tzdb (в IANA НЕТ Asia/Gorno-Altaysk — Алтайский
+     * регион с 2016-го покрыт Asia/Barnaul), и до 0.26.1 неизвестный ID в этом
+     * реестре ронял приложение ZoneRulesException'ом ровно при нажатии «Начать»
+     * в мастере: на свежей установке первое касание [all] происходит на шаге
+     * «Учебное заведение», а до того встречался только константный DEFAULT_ID
+     * (инлайнится, класс не инициализирует) — краш был детерминированным и «молчаливым».
+     * Фолбэк — системная зона устройства: для пользователя из региона заведения
+     * это практически всегда правильное стенка-время сервера.
+     */
+    private fun zone(id: String): ZoneId =
+        runCatching { ZoneId.of(id) }.getOrElse { ZoneId.systemDefault() }
+
     val all: List<Institution> = listOf(
         Institution(
             id = DEFAULT_ID,
             shortName = "КГЭУ",
             fullName = "Казанский государственный энергетический университет",
             baseUrl = "https://kabinet.kgeu.ru",
-            zoneId = ZoneId.of("Europe/Moscow")
+            zoneId = zone("Europe/Moscow")
         ),
         Institution(
             id = "donstu",
             shortName = "ДГТУ",
             fullName = "Донской государственный технический университет",
             baseUrl = "https://edu.donstu.ru",
-            zoneId = ZoneId.of("Europe/Moscow")
+            zoneId = zone("Europe/Moscow")
         ),
         Institution(
             id = "ngpu",
             shortName = "НГПУ",
             fullName = "Набережночелнинский государственный педагогический университет",
             baseUrl = "https://std.tatngpi.ru",
-            zoneId = ZoneId.of("Europe/Moscow")
+            zoneId = zone("Europe/Moscow")
         ),
         Institution(
             id = "gasu",
             shortName = "ГАГУ",
             fullName = "Горно-Алтайский государственный университет",
             baseUrl = "https://stud.gasu.ru",
-            zoneId = ZoneId.of("Asia/Gorno-Altaysk")
+            // IANA tzdb не содержит Asia/Gorno-Altaysk: Горно-Алтайск с 2016-03-27
+            // в одной зоне с Алтайским краем — Asia/Barnaul (UTC+7, MSK+4, переходов
+            // больше нет). Раньше здесь стояло ZoneId.of("Asia/Gorno-Altaysk") —
+            // ZoneRulesException в <clinit> реестра молча ронял мастер настройки
+            // при нажатии «Начать» (фидбек 0.26.0; фикс 0.26.1).
+            zoneId = zone("Asia/Barnaul")
         ),
         Institution(
             id = "ggu",
             shortName = "ГГУ",
             fullName = "Гатчинский государственный университет",
             baseUrl = "https://lk.gief.ru",
-            zoneId = ZoneId.of("Europe/Moscow")
+            zoneId = zone("Europe/Moscow")
         ),
         Institution(
             id = "gmpi",
             shortName = "ГМПИ",
             fullName = "Государственный музыкально-педагогический институт им. М. М. Ипполитова-Иванова",
             baseUrl = "https://lk.ippolitovka.ru",
-            zoneId = ZoneId.of("Europe/Moscow")
+            zoneId = zone("Europe/Moscow")
         ),
         Institution(
             id = "sibadi",
             shortName = "СибАДИ",
             fullName = "Сибирский государственный автомобильно-дорожный университет",
             baseUrl = "https://umu.sibadi.org",
-            zoneId = ZoneId.of("Asia/Omsk")
+            zoneId = zone("Asia/Omsk")
         ),
     )
 
