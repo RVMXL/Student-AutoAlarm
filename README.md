@@ -205,5 +205,3 @@ yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
   публичных API; это приложение **не аффилировано** с учебными заведениями.
 - Kotlin/AndroidX/Compose/OkHttp/Coil — Apache License 2.0 их правообладателей (список — NOTICE).
 - Товарные знаки Android и Google принадлежат Google LLC.
-
-Этот репозиторий — не форк; исходный код написан с нуля для авто-будильника по расписанию.
