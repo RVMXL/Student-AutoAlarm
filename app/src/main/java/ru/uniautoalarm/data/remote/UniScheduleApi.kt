@@ -70,13 +70,7 @@ class UniScheduleApi(
     /** Учебные годы («2026-2027», …). Эндпоинт отдаёт «голый» массив — поддержим и конверт. */
     suspend fun years(): List<String> = withContext(Dispatchers.IO) {
         val raw = fetch(buildUrl("/api/Rasp/ListYears"))
-        try {
-            json.decodeFromString<List<String>>(raw)
-        } catch (e: SerializationException) {
-            val env = json.decodeFromString<UniListEnvelope<String>>(raw)
-            requireState(env.state, env.msg)
-            env.data
-        }
+        parseYears(raw)
     }
 
     /**
@@ -143,7 +137,7 @@ class UniScheduleApi(
 
     companion object {
         // DATA-16 (0.10.0): User-Agent соответствует фактической версии приложения
-        private const val USER_AGENT = "Mozilla/5.0 (Linux; Android) UniAutoAlarm/0.26.0"
+        private const val USER_AGENT = "Mozilla/5.0 (Linux; Android) UniAutoAlarm/0.27.0"
 
         /** SEC-4: максимум тела ответа (полный семестр ~300 КБ — запас ×16). */
         private const val MAX_BODY_BYTES = 5L * 1024 * 1024
@@ -164,6 +158,32 @@ class UniScheduleApi(
         /** Успех = state:1; иначе человекочитаемая ошибка сервера в msg. */
         internal fun requireState(state: Int, msg: String?) {
             if (state != 1) throw UniScheduleApiException(msg ?: "Schedule API error (state=$state)")
+        }
+
+        /**
+         * Парсинг ответа /api/Rasp/ListYears (выделен для golden-тестов).
+         * Инстансы платформы отвечают по-разному (проверено 0.27.0):
+         * «голый» массив ["2026-2027"], конверт {data:[…]} или объект
+         * {"years":[…],"showPreviousYears":…} — поддержаны все три.
+         */
+        internal fun parseYears(raw: String): List<String> {
+            val el = try {
+                JSON.parseToJsonElement(raw)
+            } catch (e: SerializationException) {
+                null
+            }
+            val arr: JsonArray? = when (el) {
+                is JsonArray -> el
+                is JsonObject -> when (el["data"]) {
+                    is JsonArray -> el["data"]!!.jsonArray
+                    else -> el["years"] as? JsonArray
+                }
+                else -> null
+            }
+            if (arr != null) return arr.map { it.jsonPrimitive.content }
+            val env = JSON.decodeFromString<UniListEnvelope<String>>(raw)
+            requireState(env.state, env.msg)
+            return env.data
         }
 
         /**

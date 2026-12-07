@@ -101,6 +101,13 @@ object Institutions {
             zoneId = zone("Europe/Moscow")
         ),
         Institution(
+            id = "mgri",
+            shortName = "МГРИ",
+            fullName = "Московский государственный геологоразведочный университет им. Серго Орджоникидзе",
+            baseUrl = "https://stud.mgri.ru",
+            zoneId = zone("Europe/Moscow")
+        ),
+        Institution(
             id = "sibadi",
             shortName = "СибАДИ",
             fullName = "Сибирский государственный автомобильно-дорожный университет",

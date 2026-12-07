@@ -537,8 +537,13 @@ private fun StepSearch(
     // Список грузится при входе на шаг (и повторно — по кнопке «Повторить»)
     LaunchedEffect(role) { role?.let(onLoadLists) }
 
+    // 0.27.0: результаты сортируются по курсу, затем по имени. Раньше порядок был
+    // серверным: у НГПУ имена групп — числовые коды («2612», «211», …), и без
+    // сортировки курсы перемешивались — пользователь не находил даже 1 курс
+    // (фидбек 0.26.1).
     val filteredGroups = remember(groups, query) {
         groups.filter { it.name.contains(query, ignoreCase = true) }
+            .sortedWith(compareBy({ it.kurs ?: 9 }, { it.name }))
     }
     val filteredTeachers = remember(teachers, query) {
         teachers.filter { it.name.contains(query, ignoreCase = true) }

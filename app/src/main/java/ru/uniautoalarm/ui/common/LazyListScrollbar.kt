@@ -10,12 +10,15 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,6 +38,21 @@ import kotlin.math.roundToInt
  * Готового скроллбара в Compose foundation нет — минимальная реализация на
  * стабильных API; накладывается справа НАД списком (внутри Box поверх него).
  *
+ * 0.27.0 — переписан по фидбеку «ползунок так и не появился»: прежняя реализация
+ * держала видимость и геометрию на derivedStateOf над [LazyListState.layoutInfo].
+ * layoutInfo — «часто меняющееся» значение (@FrequentlyChangingValue; читается
+ * на каждый кадр при прокрутке), его инвалидация в композиции ненадёжна на свежих
+ * версиях Foundation, и ползунок мог так и не появиться после первого измерения.
+ * Теперь оба свойства разделены:
+ *  - ВИДИМОСТЬ — [LazyListState.canScrollForward]/[LazyListState.canScrollBackward]:
+ *    обычные mutableStateOf, Foundation обновляет их при каждом измерении списка,
+ *    чтение в композиции гарантирует появление/исчезновение ползунка;
+ *  - ГЕОМЕТРИЯ — layoutInfo читается НАПРЯМУЮ (актуальное значение без наблюдения)
+ *    и результат кладётся в собственные mutableFloatStateOf: пересчёт происходит
+ *    при переходах прокрутки (snapshotFlow на isScrollInProgress/canScroll*) и
+ *    КАЖДЫЙ КАДР во время прокрутки (снапшот-цикл), поэтому бегунок ходит плавно
+ *    независимо от поведения layoutInfo в конкретной версии Compose.
+ *
  * Ничего не рисует, если список целиком виден.
  */
 @Composable
@@ -43,48 +61,55 @@ fun LazyListScrollbar(
     modifier: Modifier = Modifier,
     thumbColor: Color = MaterialTheme.colorScheme.onSurfaceVariant
 ) {
-    // Список вообще прокручивается: видимых элементов меньше общего числа
-    val scrollable by remember(state) {
-        derivedStateOf {
-            val info = state.layoutInfo
-            val visible = info.visibleItemsInfo
-            visible.isNotEmpty() && visible.size < info.totalItemsCount
+    // Список прокручивается: контент больше вьюпорта в любую сторону
+    val scrollable = state.canScrollForward || state.canScrollBackward
+
+    var progress by remember { mutableFloatStateOf(0f) }
+    var thumbFraction by remember { mutableFloatStateOf(0.2f) }
+    var trackPx by remember { mutableIntStateOf(0) }
+
+    // Свежий расчёт геометрии из layoutInfo БЕЗ наблюдения: актуальное значение
+    // читается прямо при вызове, результаты пишутся в наблюдаемые состояния
+    fun recompute() {
+        val info = state.layoutInfo
+        val visible = info.visibleItemsInfo
+        if (visible.isEmpty() || info.totalItemsCount == 0) return
+        val first = visible.first()
+        // доля прокрутки: позиция первого видимого элемента с частичным смещением
+        // (offset отрицателен, когда элемент частично уехал вверх) — ход плавный,
+        // без скачков по строкам
+        val itemFraction = if (first.size > 0) -first.offset.toFloat() / first.size else 0f
+        val maxScroll = (info.totalItemsCount - visible.size).coerceAtLeast(1)
+        progress = ((first.index + itemFraction) / maxScroll).coerceIn(0f, 1f)
+        // доля дорожки: видимая часть / весь список (минимум 12% — ухватываемость
+        // на длинных списках)
+        thumbFraction = (visible.size.toFloat() / info.totalItemsCount).coerceIn(0.12f, 1f)
+    }
+
+    LaunchedEffect(state) {
+        // Точечный пересчёт: старт/конец прокрутки, появление/исчезновение
+        // прокручиваемости; ПОКА прокрутка идёт — пересчёт каждый кадр
+        snapshotFlow {
+            state.isScrollInProgress to (state.canScrollForward || state.canScrollBackward)
+        }.collect { (_, scrollableNow) ->
+            if (!scrollableNow && !state.isScrollInProgress) return@collect
+            recompute()
+            while (state.isScrollInProgress) {
+                withFrameNanos { }
+                recompute()
+            }
+            recompute()
         }
     }
+
     if (!scrollable) return
 
-    // Доля прокрутки 0..1: позиция первого видимого элемента с частичным смещением
-    // (offset отрицателен, когда элемент частично уехал вверх) — бегунок ходит
-    // плавно, а не скачками по строкам
-    val progress by remember(state) {
-        derivedStateOf {
-            val info = state.layoutInfo
-            val visible = info.visibleItemsInfo
-            if (visible.isEmpty()) return@derivedStateOf 0f
-            val first = visible.first()
-            val itemFraction = if (first.size > 0) -first.offset.toFloat() / first.size else 0f
-            val maxScroll = (info.totalItemsCount - visible.size).coerceAtLeast(1)
-            ((first.index + itemFraction) / maxScroll).coerceIn(0f, 1f)
-        }
-    }
-    // Доля дорожки, занимаемая бегунком: видимая часть / весь список (с минимумом,
-    // чтобы на длинных списках бегунок оставался ухватываемым)
-    val thumbFraction by remember(state) {
-        derivedStateOf {
-            val info = state.layoutInfo
-            val visible = info.visibleItemsInfo
-            if (visible.isEmpty()) 1f
-            else (visible.size.toFloat() / info.totalItemsCount).coerceIn(0.12f, 1f)
-        }
-    }
-
-    var trackPx by remember { mutableIntStateOf(0) }
     val scope = rememberCoroutineScope()
 
     Box(
         modifier = modifier
             .fillMaxHeight()
-            // 24.dp — ухватываемая зона вокруг 4.dp бегунка (целевые 44px+)
+            // 24.dp — ухватываемая зона вокруг 6.dp бегунка (целевые 44px+)
             .width(24.dp)
             .onSizeChanged { trackPx = it.height }
             .pointerInput(state) {
@@ -105,7 +130,7 @@ fun LazyListScrollbar(
             },
         contentAlignment = Alignment.CenterEnd
     ) {
-        Box(modifier = Modifier.width(4.dp).fillMaxHeight()) {
+        Box(modifier = Modifier.width(6.dp).fillMaxHeight()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -115,8 +140,8 @@ fun LazyListScrollbar(
                         val thumb = track * thumbFraction
                         translationY = progress * (track - thumb)
                     }
-                    .clip(RoundedCornerShape(2.dp))
-                    .background(thumbColor.copy(alpha = 0.55f))
+                    .clip(RoundedCornerShape(3.dp))
+                    .background(thumbColor.copy(alpha = 0.7f))
             )
         }
     }
