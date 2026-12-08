@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -44,7 +45,12 @@ fun LanguagePicker(
     // 0.26.1: список языков (20 строк) не влезает на экран — без ползунка справа
     // неочевидно, что его можно листать вниз (фидбек 0.26.0). Ползунок внутри
     // компонента — работает и в мастере настройки, и в диалоге «Язык» настроек.
-    Box(modifier) {
+    // 0.28.0: ограничение высоты — ВНУТРИ компонента (фидбек «ползунок так и не
+    // появился» дважды): невидимый ползунок — это список БЕЗ внутренней прокрутки,
+    // а она гарантируется только ограниченной высотой; раньше ограничение доверялось
+    // вызывающему, и промах хоста оставлял ленивый список развёрнутым на всю высоту
+    // (прокрутка уходила внешнему контейнеру — бегунка нет по определению).
+    Box(modifier.heightIn(max = 420.dp)) {
         LazyColumn(
             modifier = Modifier
                 .fillMaxWidth()

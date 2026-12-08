@@ -11,6 +11,9 @@ import ru.uniautoalarm.alarm.InAppAlarmScheduler
 import ru.uniautoalarm.alarm.StockAlarmSetter
 import ru.uniautoalarm.data.db.AppDatabase
 import ru.uniautoalarm.data.model.Institutions
+import ru.uniautoalarm.data.model.InstitutionKind
+import ru.uniautoalarm.data.remote.KnituScheduleApi
+import ru.uniautoalarm.data.remote.ScheduleApi
 import ru.uniautoalarm.data.remote.UniScheduleApi
 import ru.uniautoalarm.data.repository.ScheduleRepository
 import ru.uniautoalarm.data.repository.SettingsRepository
@@ -32,14 +35,19 @@ class AppContainer(context: Context) {
      * Клиенты API по учебным заведениям (0.26.0): один OkHttp-клиент с HTTP-кэшем
      * на заведение (DATA-17), лениво по требованию. Заведение меняется в мастере
      * настройки — клиенты накапливаются по одному на выбранное заведение (их немного).
+     * 0.28.0: платформа заведения ([Institution.kind]) выбирает клиента —
+     * WebApp-JSON ([UniScheduleApi]) или HTML-таблицы КНИТУ ([KnituScheduleApi]).
      */
-    private val apiCache = ConcurrentHashMap<String, UniScheduleApi>()
+    private val apiCache = ConcurrentHashMap<String, ScheduleApi>()
 
     /** Клиент API расписания для [institutionId] (null/неизвестно — заведение по умолчанию). */
-    fun apiFor(institutionId: String?): UniScheduleApi {
+    fun apiFor(institutionId: String?): ScheduleApi {
         val inst = Institutions.byId(institutionId)
         return apiCache.computeIfAbsent(inst.id) {
-            UniScheduleApi(File(appContext.cacheDir, "http"), inst.baseUrl, inst.zoneId)
+            when (inst.kind) {
+                InstitutionKind.WEBAPP -> UniScheduleApi(File(appContext.cacheDir, "http"), inst.baseUrl, inst.zoneId)
+                InstitutionKind.KNITU -> KnituScheduleApi(File(appContext.cacheDir, "http"), inst.baseUrl, inst.zoneId)
+            }
         }
     }
 

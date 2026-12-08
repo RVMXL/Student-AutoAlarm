@@ -34,14 +34,16 @@ class UniScheduleApiException(message: String) : Exception(message)
  * DATA-13): сервер пишет стенка-время БЕЗ смещения в СВОЕЙ зоне (для большинства —
  * МСК, у ГАГУ/СибАДИ — местная), момент привязывается к ней и переводится
  * в системную зону.
+ * 0.28.0: реализует [ScheduleApi] — контракт выделен в интерфейс ради второго
+ * клиента другой платформы (КНИТУ, HTML-таблицы kstu.ru).
  */
 class UniScheduleApi(
     cacheDir: File? = null,
     /** Базовый URL API учебного заведения («https://kabinet.<вуз>.ru»). */
-    val baseUrl: String,
+    override val baseUrl: String,
     /** Зона стенка-времени сервера (см. Institution.zoneId). */
-    val zoneId: ZoneId,
-) {
+    override val zoneId: ZoneId,
+) : ScheduleApi {
 
     private val client = OkHttpClient.Builder()
         .connectTimeout(10, TimeUnit.SECONDS)
@@ -52,7 +54,7 @@ class UniScheduleApi(
     private val json = JSON
 
     /** Список групп; [year] — учебный год «YYYY-YYYY», без него — текущий. */
-    suspend fun groups(year: String? = null): List<UniGroup> = withContext(Dispatchers.IO) {
+    override suspend fun groups(year: String?): List<UniGroup> = withContext(Dispatchers.IO) {
         val raw = fetch(buildUrl("/api/raspGrouplist", "year" to year))
         val env = json.decodeFromString<UniListEnvelope<UniGroup>>(raw)
         requireState(env.state, env.msg)
@@ -60,7 +62,7 @@ class UniScheduleApi(
     }
 
     /** Список преподавателей; [year] — учебный год «YYYY-YYYY». */
-    suspend fun teachers(year: String? = null): List<UniTeacher> = withContext(Dispatchers.IO) {
+    override suspend fun teachers(year: String?): List<UniTeacher> = withContext(Dispatchers.IO) {
         val raw = fetch(buildUrl("/api/raspTeacherlist", "year" to year))
         val env = json.decodeFromString<UniListEnvelope<UniTeacher>>(raw)
         requireState(env.state, env.msg)
@@ -68,7 +70,7 @@ class UniScheduleApi(
     }
 
     /** Учебные годы («2026-2027», …). Эндпоинт отдаёт «голый» массив — поддержим и конверт. */
-    suspend fun years(): List<String> = withContext(Dispatchers.IO) {
+    override suspend fun years(): List<String> = withContext(Dispatchers.IO) {
         val raw = fetch(buildUrl("/api/Rasp/ListYears"))
         parseYears(raw)
     }
@@ -77,7 +79,7 @@ class UniScheduleApi(
      * Записи расписания цели (группа/преподаватель).
      * [sdate] == null → весь семестр одним ответом; иначе — неделя (пн–вс), содержащая дату.
      */
-    suspend fun rasp(target: Target, sdate: LocalDate?): List<UniRaspItem> = withContext(Dispatchers.IO) {
+    override suspend fun rasp(target: Target, sdate: LocalDate?): List<UniRaspItem> = withContext(Dispatchers.IO) {
         val idParam = idQueryParam(target)
         val raw = fetch(buildUrl("/api/Rasp", idParam, "sdate" to sdate?.toString()))
         val env = json.decodeFromString<UniObjectEnvelope<UniRaspData>>(raw)
@@ -86,7 +88,7 @@ class UniScheduleApi(
     }
 
     /** Границы семестра (minDate/maxDate) и все даты с занятиями. */
-    suspend fun raspDates(target: Target): UniDatesData = withContext(Dispatchers.IO) {
+    override suspend fun raspDates(target: Target): UniDatesData = withContext(Dispatchers.IO) {
         val raw = fetch(buildUrl("/api/GetRaspDates", idQueryParam(target)))
         val env = json.decodeFromString<UniObjectEnvelope<UniDatesData>>(raw)
         requireState(env.state, env.msg)
@@ -137,16 +139,17 @@ class UniScheduleApi(
 
     companion object {
         // DATA-16 (0.10.0): User-Agent соответствует фактической версии приложения
-        private const val USER_AGENT = "Mozilla/5.0 (Linux; Android) UniAutoAlarm/0.27.0"
+        // 0.28.0: константы переехали в ScheduleApi (общие с KnituScheduleApi)
+        private const val USER_AGENT = ScheduleApi.USER_AGENT
 
         /** SEC-4: максимум тела ответа (полный семестр ~300 КБ — запас ×16). */
-        private const val MAX_BODY_BYTES = 5L * 1024 * 1024
+        private const val MAX_BODY_BYTES = ScheduleApi.MAX_BODY_BYTES
 
         /** DATA-17: объём HTTP-кэша OkHttp. */
-        private const val MAX_CACHE_BYTES = 5L * 1024 * 1024
+        private const val MAX_CACHE_BYTES = ScheduleApi.MAX_CACHE_BYTES
 
         /** Зона стенка-времени по умолчанию (МСК) — для golden-тестов парсера. */
-        private val DEFAULT_ZONE: ZoneId = ZoneId.of("Europe/Moscow")
+        private val DEFAULT_ZONE: ZoneId = ScheduleApi.DEFAULT_ZONE
 
         /** Единая конфигурация JSON — и для сети, и для golden-тестов парсера. */
         internal val JSON = Json {

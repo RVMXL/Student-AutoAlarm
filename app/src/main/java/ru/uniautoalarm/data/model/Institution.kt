@@ -3,6 +3,19 @@ package ru.uniautoalarm.data.model
 import java.time.ZoneId
 
 /**
+ * Платформа расписания заведения (0.28.0): определяет, каким клиентом читать его
+ * расписание. Раньше все заведения публиковали расписание на одной платформе
+ * (WebApp, JSON-API) — теперь есть КНИТУ с HTML-таблицами JSP-страниц.
+ */
+enum class InstitutionKind {
+    /** JSON-API платформы WebApp (/api/raspGrouplist, /api/Rasp, …) — [UniScheduleApi]. */
+    WEBAPP,
+
+    /** HTML-таблицы JSP-страниц kstu.ru (www_GFgrid/www_Ggrid/www_Pgrid/www_GEgrid) — [KnituScheduleApi]. */
+    KNITU
+}
+
+/**
  * Учебное заведение с открытым расписанием (0.26.0). Приложение больше не привязано
  * к расписанию одного вуза: заведение выбирается в мастере настройки и хранится
  * в Settings.institutionId.
@@ -11,7 +24,8 @@ import java.time.ZoneId
  * на одной платформе (WebApp): одинаковое JSON-API (/api/raspGrouplist,
  * /api/raspTeacherlist, /api/Rasp, /api/GetRaspDates, /api/Rasp/ListYears),
  * обёртка {data, state, msg}, русские поля записей расписания. Добавить новое
- * заведение = одна запись в [Institutions.all].
+ * заведение этой платформы = одна запись в [Institutions.all]. Заведения другой
+ * платформы (0.28.0 — КНИТУ) помечаются [kind] и обслуживаются своим клиентом.
  */
 data class Institution(
     /** Стабильный идентификатор (хранится в настройках). */
@@ -30,6 +44,16 @@ data class Institution(
      * не сдвигается.
      */
     val zoneId: ZoneId,
+
+    /** Платформа расписания — определяет клиента API (0.28.0). */
+    val kind: InstitutionKind = InstitutionKind.WEBAPP,
+
+    /**
+     * Есть ли у заведения открытый СПИСОК преподавателей (0.28.0). У КНИТУ сетка
+     * преподавателя (www_Pgrid.jsp?p=…) жива, но справочника нет — поиск по ФИО
+     * на сайте отключён; шаг «Роль» не показывает вариант «Преподаватель».
+     */
+    val hasTeachers: Boolean = true,
 )
 
 /** Реестр изначально поддержанных учебных заведений. */
@@ -113,6 +137,15 @@ object Institutions {
             fullName = "Сибирский государственный автомобильно-дорожный университет",
             baseUrl = "https://umu.sibadi.org",
             zoneId = zone("Asia/Omsk")
+        ),
+        Institution(
+            id = "knitu",
+            shortName = "КНИТУ",
+            fullName = "Казанский национальный исследовательский технологический университет",
+            baseUrl = "https://www.kstu.ru",
+            zoneId = zone("Europe/Moscow"),
+            kind = InstitutionKind.KNITU,
+            hasTeachers = false
         ),
     )
 

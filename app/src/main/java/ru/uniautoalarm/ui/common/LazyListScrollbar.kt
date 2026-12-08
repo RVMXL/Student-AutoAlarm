@@ -14,10 +14,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,33 +27,34 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /**
- * Тонкий вертикальный ползунок справа от ленивого списка (0.26.1, фидбек 0.26.0):
- * список языков в мастере настройки не влезает на экран, и без ползунка неочевидно,
- * что его можно листать вниз. Бегунок отражает позицию прокрутки, его размер
- * пропорционален видимой части списка, перетаскивание прокручивает список.
- * Готового скроллбара в Compose foundation нет — минимальная реализация на
- * стабильных API; накладывается справа НАД списком (внутри Box поверх него).
+ * Вертикальный ползунок справа от ленивого списка (0.26.1, фидбек 0.26.0):
+ * список языков в мастере настройки не влезает на экран, и без ползунка
+ * неочевидно, что его можно листать вниз. Бегунок отражает позицию прокрутки,
+ * его размер пропорционален видимой части списка, перетаскивание скроллит.
+ * Готового скроллбара в Compose foundation нет — реализация на стабильных API;
+ * накладывается справа НАД списком (внутри Box поверх него).
  *
- * 0.27.0 — переписан по фидбеку «ползунок так и не появился»: прежняя реализация
- * держала видимость и геометрию на derivedStateOf над [LazyListState.layoutInfo].
- * layoutInfo — «часто меняющееся» значение (@FrequentlyChangingValue; читается
- * на каждый кадр при прокрутке), его инвалидация в композиции ненадёжна на свежих
- * версиях Foundation, и ползунок мог так и не появиться после первого измерения.
- * Теперь оба свойства разделены:
- *  - ВИДИМОСТЬ — [LazyListState.canScrollForward]/[LazyListState.canScrollBackward]:
- *    обычные mutableStateOf, Foundation обновляет их при каждом измерении списка,
- *    чтение в композиции гарантирует появление/исчезновение ползунка;
- *  - ГЕОМЕТРИЯ — layoutInfo читается НАПРЯМУЮ (актуальное значение без наблюдения)
- *    и результат кладётся в собственные mutableFloatStateOf: пересчёт происходит
- *    при переходах прокрутки (snapshotFlow на isScrollInProgress/canScroll*) и
- *    КАЖДЫЙ КАДР во время прокрутки (снапшот-цикл), поэтому бегунок ходит плавно
- *    независимо от поведения layoutInfo в конкретной версии Compose.
+ * 0.28.0 — ВИДИМ ПО КОНСТРУКЦИИ (фидбек 0.26.1 «ползунок так и не появился»
+ * и 0.27.0 «…так и не появился»): две предыдущие реализации (derivedStateOf над
+ * layoutInfo; canScrollForward/canScrollBackward в композиции) на устройстве
+ * пользователя так и не показали бегунок — зависимость видимости от СИГНАЛОВ
+ * инвалидации Foundation (invalidation layoutInfo, обновление canScroll*) в
+ * реальных условиях ненадёжна. Теперь видимость и геометрия ОПРАШИВАЮТСЯ
+ * напрямую: [LaunchedEffect] каждый кадр, пока composable жив, читает актуальные
+ * [LazyListState.layoutInfo] и canScroll* и пишет результат в собственные
+ * mutable-состояния. Опрос не зависит ни от одного механизма инвалидации:
+ * значение увидено будет на ближайшем кадре, как бы ни вела себя конкретная
+ * версия Foundation. Стоимость — чтение layoutInfo раз в кадр (массив видимых
+ * элементов ~десяток штук), запись того же значения в mutableFloatStateOf
+ * рекомпозицию не вызывает.
  *
- * Ничего не рисует, если список целиком виден.
+ * Бегунок НЕ показывается, только если список гарантированно целиком виден
+ * (видимых элементов столько же, сколько всего, и прокручиваемости нет).
  */
 @Composable
 fun LazyListScrollbar(
@@ -61,56 +62,61 @@ fun LazyListScrollbar(
     modifier: Modifier = Modifier,
     thumbColor: Color = MaterialTheme.colorScheme.onSurfaceVariant
 ) {
-    // Список прокручивается: контент больше вьюпорта в любую сторону
-    val scrollable = state.canScrollForward || state.canScrollBackward
-
     var progress by remember { mutableFloatStateOf(0f) }
-    var thumbFraction by remember { mutableFloatStateOf(0.2f) }
+    var thumbFraction by remember { mutableFloatStateOf(0.25f) }
+    var visible by remember { mutableStateOf(false) }
     var trackPx by remember { mutableIntStateOf(0) }
 
-    // Свежий расчёт геометрии из layoutInfo БЕЗ наблюдения: актуальное значение
-    // читается прямо при вызове, результаты пишутся в наблюдаемые состояния
+    // Актуальный опрос: чтение состояния БЕЗ наблюдения, результат — в наблюдаемые
+    // состояния; вызывается каждый кадр (см. LaunchedEffect ниже)
     fun recompute() {
         val info = state.layoutInfo
-        val visible = info.visibleItemsInfo
-        if (visible.isEmpty() || info.totalItemsCount == 0) return
-        val first = visible.first()
+        val visibleItems = info.visibleItemsInfo
+        if (visibleItems.isEmpty() || info.totalItemsCount == 0) {
+            visible = false
+            return
+        }
+        // Скрытый контент есть, или список сам заявляет прокручиваемость —
+        // любой из признаков показывает бегунок
+        val scrollable = visibleItems.size < info.totalItemsCount ||
+            state.canScrollForward || state.canScrollBackward
+        if (!scrollable) {
+            visible = false
+            return
+        }
+        visible = true
+        val first = visibleItems.first()
         // доля прокрутки: позиция первого видимого элемента с частичным смещением
-        // (offset отрицателен, когда элемент частично уехал вверх) — ход плавный,
-        // без скачков по строкам
+        // (offset отрицателен, когда элемент частично уехал вверх) — ход плавный
         val itemFraction = if (first.size > 0) -first.offset.toFloat() / first.size else 0f
-        val maxScroll = (info.totalItemsCount - visible.size).coerceAtLeast(1)
+        val maxScroll = (info.totalItemsCount - visibleItems.size).coerceAtLeast(1)
         progress = ((first.index + itemFraction) / maxScroll).coerceIn(0f, 1f)
         // доля дорожки: видимая часть / весь список (минимум 12% — ухватываемость
         // на длинных списках)
-        thumbFraction = (visible.size.toFloat() / info.totalItemsCount).coerceIn(0.12f, 1f)
+        thumbFraction = (visibleItems.size.toFloat() / info.totalItemsCount).coerceIn(0.12f, 1f)
     }
 
     LaunchedEffect(state) {
-        // Точечный пересчёт: старт/конец прокрутки, появление/исчезновение
-        // прокручиваемости; ПОКА прокрутка идёт — пересчёт каждый кадр
-        snapshotFlow {
-            state.isScrollInProgress to (state.canScrollForward || state.canScrollBackward)
-        }.collect { (_, scrollableNow) ->
-            if (!scrollableNow && !state.isScrollInProgress) return@collect
-            recompute()
-            while (state.isScrollInProgress) {
-                withFrameNanos { }
-                recompute()
-            }
+        // ПОКА composable жив — опрос каждый кадр. Ни события прокрутки, ни
+        // инвалидация layoutInfo, ни обновление canScroll* не требуются:
+        // любое изменение списка увидено на ближайшем кадре.
+        while (isActive) {
+            withFrameNanos { }
             recompute()
         }
     }
 
-    if (!scrollable) return
+    // Скрыт (список целиком виден) — не рисуем и не перехватываем жесты:
+    // вертикальный драг у правого края уходит внешнему скроллу
+    if (!visible) return
 
     val scope = rememberCoroutineScope()
 
     Box(
         modifier = modifier
             .fillMaxHeight()
-            // 24.dp — ухватываемая зона вокруг 6.dp бегунка (целевые 44px+)
-            .width(24.dp)
+            // 28.dp — ухватываемая зона вокруг 8.dp бегунка (целевые 44px+)
+            .width(28.dp)
             .onSizeChanged { trackPx = it.height }
             .pointerInput(state) {
                 detectVerticalDragGestures { change, dragAmount ->
@@ -118,8 +124,8 @@ fun LazyListScrollbar(
                     val track = trackPx.toFloat()
                     if (track <= 0f) return@detectVerticalDragGestures
                     val info = state.layoutInfo
-                    val visible = info.visibleItemsInfo.size.coerceAtLeast(1)
-                    val maxScroll = (info.totalItemsCount - visible).coerceAtLeast(1)
+                    val visibleCount = info.visibleItemsInfo.size.coerceAtLeast(1)
+                    val maxScroll = (info.totalItemsCount - visibleCount).coerceAtLeast(1)
                     // драг в пикселях дорожки (за вычетом бегунка) → в элементах списка
                     val usable = (track - track * thumbFraction).coerceAtLeast(1f)
                     val delta = dragAmount / usable * maxScroll
@@ -130,7 +136,7 @@ fun LazyListScrollbar(
             },
         contentAlignment = Alignment.CenterEnd
     ) {
-        Box(modifier = Modifier.width(6.dp).fillMaxHeight()) {
+        Box(modifier = Modifier.width(8.dp).fillMaxHeight()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -140,7 +146,7 @@ fun LazyListScrollbar(
                         val thumb = track * thumbFraction
                         translationY = progress * (track - thumb)
                     }
-                    .clip(RoundedCornerShape(3.dp))
+                    .clip(RoundedCornerShape(4.dp))
                     .background(thumbColor.copy(alpha = 0.7f))
             )
         }

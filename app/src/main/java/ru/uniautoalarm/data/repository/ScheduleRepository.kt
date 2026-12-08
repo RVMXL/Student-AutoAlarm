@@ -32,19 +32,21 @@ import ru.uniautoalarm.data.model.Settings
 import ru.uniautoalarm.data.model.SyncInfo
 import ru.uniautoalarm.data.model.Target
 import ru.uniautoalarm.data.model.TargetType
+import ru.uniautoalarm.data.remote.ScheduleApi
 import ru.uniautoalarm.data.remote.UniScheduleApi
 import ru.uniautoalarm.data.remote.UniRaspItem
 
 /**
  * Кэш расписания (Room) + загрузка из API выбранного учебного заведения (0.26.0).
  * Клиент API берётся по заведению цели через [apiFor] — по одному OkHttp-клиенту
- * на заведение; сеть уже выполняется в Dispatchers.IO внутри UniScheduleApi;
+ * на заведение (0.28.0: тип — [ScheduleApi], платформу выбирает Institution.kind);
+ * сеть уже выполняется в Dispatchers.IO внутри клиентов;
  * suspend-запросы Room работают на собственных исполнителях Room — обёртка не требуется.
  */
 class ScheduleRepository(
     private val db: AppDatabase,
     /** Клиент API по идентификатору заведения (Institutions.id). */
-    private val apiFor: suspend (String) -> UniScheduleApi,
+    private val apiFor: suspend (String) -> ScheduleApi,
     private val settings: SettingsRepository,
     private val appScope: CoroutineScope, // глобальный scope движка (fire-and-forget задачи)
     private val appContext: Context, // уведомление «проверьте группу» при подозрительно пустых ответах (DATA-1)
