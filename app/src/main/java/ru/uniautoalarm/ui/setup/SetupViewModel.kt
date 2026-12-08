@@ -46,6 +46,12 @@ class SetupViewModel(private val container: AppContainer) : ViewModel() {
         _query.value = ""
         _error.value = null
         _selectedTarget.value = null
+        // 0.28.0: у заведения может не быть открытого списка преподавателей
+        // (КНИТУ) — сохранённая/выбранная роль «Преподаватель» бессмысленна,
+        // сбрасываем, чтобы шаг поиска не открылся с пустым справочником
+        if (!inst.hasTeachers && _role.value == TargetType.TEACHER) {
+            _role.value = null
+        }
     }
 
     /** Шаг «Роль»: выбранная роль (студент/преподаватель); до выбора — null. */

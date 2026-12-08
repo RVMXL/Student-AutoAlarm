@@ -173,6 +173,9 @@ fun SetupScreen(onFinished: () -> Unit) {
 
             3 -> StepRole(
                 selected = role,
+                // 0.28.0: у заведения без открытого списка преподавателей (КНИТУ)
+                // вариант «Преподаватель» не показывается вовсе
+                showTeachers = institution?.hasTeachers ?: true,
                 onPick = { type ->
                     vm.pickRole(type) // UI-17: запись — только через функцию VM
                     step = 4
@@ -421,6 +424,7 @@ private fun StepInstitution(
 @Composable
 private fun StepRole(
     selected: TargetType?,
+    showTeachers: Boolean,
     onPick: (TargetType) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -444,13 +448,15 @@ private fun StepRole(
             selected = selected == TargetType.STUDENT,
             onClick = { onPick(TargetType.STUDENT) }
         )
-        RoleCard(
-            title = stringResource(R.string.role_teacher),
-            subtitle = stringResource(R.string.role_teacher_subtitle),
-            icon = Icons.Rounded.Person,
-            selected = selected == TargetType.TEACHER,
-            onClick = { onPick(TargetType.TEACHER) }
-        )
+        if (showTeachers) {
+            RoleCard(
+                title = stringResource(R.string.role_teacher),
+                subtitle = stringResource(R.string.role_teacher_subtitle),
+                icon = Icons.Rounded.Person,
+                selected = selected == TargetType.TEACHER,
+                onClick = { onPick(TargetType.TEACHER) }
+            )
+        }
     }
 }
 
